@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="A four-lesson rotation for contextual variability and productive vocabulary."><title>The same vocabulary in a different context | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+/* Editorial print layout; screen styles above follow the reading archive. */
+.matrix th{font-size:11px}
+.matrix td{font-size:.96em}
+.matrix td:first-child{font-weight:bold;color:var(--purple)}
+@media(max-width:600px){.matrix td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin:7px 0 2px}}
+@media print{
+ @page{size:A4;margin:19mm 18mm 18mm;background:#fcf8fb;@top-left{content:"Linguistics";font-family:"Playfair Display",Georgia,serif;font-weight:bold;font-size:15pt;color:#694280;border-bottom:1px solid #d9c8e2;vertical-align:bottom;padding-bottom:3mm}@top-right{content:"Issue 19";font-family:Arial,sans-serif;font-size:9pt;color:#694280;border-bottom:1px solid #d9c8e2;vertical-align:bottom;padding-bottom:3mm}@bottom-right{content:counter(page);font:10pt Arial,sans-serif;color:#694280}}
+ html{scroll-padding-top:0}body{background:#fcf8fb;color:#2b2136;font:11.2pt/16pt "Merriweather",Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{max-width:none;padding:5mm 0 0;margin:0}nav,header,footer,.meta{display:none!important}
+ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.02em;break-after:avoid}
+ h1{font-size:35pt;line-height:1.13;margin:0 0 5mm}
+ h2{font-size:24pt;margin:0 0 4mm}
+ h3{font-size:16pt;margin:5mm 0 2mm}
+ p{margin:0 0 3mm;orphans:3;widows:3}
+ .deck{font-size:13pt;line-height:18pt;margin-bottom:5mm}
+ .kicker{font-size:9pt;margin-bottom:4mm}
+ .article-section+section{padding:0;margin:0;border:0}
+ .printbreak{break-before:page}
+ .table-wrap{margin:3mm 0;overflow:visible;break-inside:avoid}
+ table{display:table!important;font-size:9.6pt;line-height:13.6pt}
+ thead{display:table-header-group!important;position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+ tbody{display:table-row-group!important}
+ tr{display:table-row!important;padding:0;break-inside:avoid}
+ td,th{display:table-cell!important;width:auto!important;vertical-align:top;padding:6pt 7pt;border-top:1px solid #d9c8e2}
+ td{font-weight:normal!important;color:#2b2136!important}
+ td::before{display:none!important}
+ th{font:700 8pt/11pt Arial,sans-serif}
+ .matrix td{font-size:9.6pt}
+ .source,.cap,.small{font:9.2pt/13pt Arial,sans-serif}
+ .source{margin:1mm 0 4mm}
+ .cap{margin:0 0 3mm}
+ .note{padding:3mm 4mm;margin:4mm 0;break-inside:avoid}
+ a{color:#694280;text-decoration:underline}
+ td a{font:8.5pt/11pt Arial,sans-serif}
+}
+</style></head><body><header><div class="bar"><a class="brand" href="../index.html">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 19</span><span>10–15 min read</span></div>
+<nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#article">Contextual variability</a><a href="#study">Research evidence</a><a href="#rotation">Four-lesson rotation</a><a href="#lesson">90-minute lesson</a><a href="#english">Academic English</a><a href="#reading">Guided reading</a></div></details></nav>
+<article>
+<section class="article-section" id="article">
+<p class="kicker">APPLIED LINGUISTICS · CONTEXTUAL VARIABILITY</p>
+<h1>The same vocabulary in a different context</h1>
+<p class="deck">How to recycle vocabulary across lessons without turning every lesson into a revision session.</p>
+<p>A student uses <em>come at a cost</em> accurately in a discussion about cheap flights. A week later, she discusses the disadvantages of working from home but reaches for <em>there are some problems</em>. The expression has not necessarily been forgotten. It may still be accessible in connection with the original topic, but not when the same idea appears elsewhere.</p>
+<p class="cap">Illustrative language examples, not corpus quotations.</p>
+<p>The practical problem is not finding another exercise on travel. It is finding an existing part of the next lesson in which a benefit has an associated disadvantage. Teachers can <strong>retain the underlying meaning</strong> while changing the setting. The new topic becomes an additional route to the same expression.</p>
+<div class="table-wrap matrix"><table><thead><tr><th>Topic</th><th>Illustrative use of the same expression</th></tr></thead><tbody><tr><td data-label="Topic">Transport</td><td data-label="Illustrative use">Cheaper travel may <em>come at a cost</em>: long layovers.</td></tr><tr><td data-label="Topic">Work</td><td data-label="Illustrative use">Greater flexibility can <em>come at a cost</em>: fewer opportunities to socialise.</td></tr><tr><td data-label="Topic">Education</td><td data-label="Illustrative use">Convenience may <em>come at a cost</em>: less face-to-face interaction.</td></tr></tbody></table></div>
+<p class="cap">Conceptual comparison: an apparent benefit has a disadvantage or sacrifice. The contexts change, but this semantic function remains stable. These are illustrative expressions for teacher planning, not student exercises.</p>
+<p>Spacing (Issue 17) determines <em>when</em> a word returns; interleaving (Issue 18) determines <em>which other items</em> surround it; contextual variability concerns <em>where and for what purpose</em> it returns. A lesson can involve all three without three separate revision blocks.</p>
+<p>The aim is to make the expression available when the speaker needs its meaning, not only when the original topic or vocabulary list is present. That is one reason to plan a few encounters in advance rather than invent a new revision activity for every word.</p>
+</section>
+<section class="article-section printbreak" id="study">
+<h2>Does a new context improve memory?</h2>
+<p>Frances, Martin and Duñabeitia (2020) examined 88 native Spanish speakers, half reading in Spanish and half in English. Each invented word occurred eight times, distributed across one, two, four or eight short texts. The researchers could therefore <strong>hold the number of encounters constant</strong> and vary the number of texts. More dispersed encounters produced better form recall, recognition and meaning matching. The average exact form-recall score was nevertheless below one fifth.</p>
+<p class="source"><a href="https://doi.org/10.1038/s41598-020-70922-1">Frances et al., Scientific Reports 10, 13967 (2020), DOI</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7435265/">Open full text: Methods, Figure 1; Results, Figure 3.</a></p>
+<p>There is an important distinction: the researchers preserved the sentences containing the novel words and redistributed them across stories. The finding concerns contextual diversity in reading, not automatic production in conversation. It also does not tell us that eight encounters are sufficient, or that each encounter needs a completely different topic.</p>
+<p>Oikawa and Uchihara (2026) tested a closer approximation to classroom reading: 124 Japanese learners of English were included in the analysis. The experimental groups encountered ten target words six times each in three texts. In one condition the texts differed in genre and topic; in the other, genre and topic were consistent. Recall and recognition were tested immediately and one week later.</p>
+<p>Meaning recognition after a week favoured the more varied condition in one analysis (a small effect, <em>d</em> = 0.26); another model gave weaker evidence. Meaning recall did not significantly differ between the two reading groups. The authors also suggest a possible role for prior vocabulary knowledge. We should <strong>interpret the findings in light of</strong> those differences and the reading-based measures.</p>
+<p class="source"><a href="https://doi.org/10.1017/S0272263126101818">Oikawa &amp; Uchihara, Studies in Second Language Acquisition 48(3), 757–783 (2026), DOI</a> · <a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/effects-of-contextual-diversity-on-incidental-vocabulary-learning/F83A1EB55404E2E07FDC1695B0BC2BAE">Open full text: Method; Results, RQ1; Discussion.</a></p>
+<p>One possible mechanism is that different contexts allow learners to discover what the word contributes across situations, rather than memorising one particular association. Another is that novelty renews attention. Neither study directly establishes the best sequence of speaking activities. The following plan applies these ideas conservatively: keep the meaning stable, vary the topic gradually, and include unprompted retrieval.</p>
+</section>
+<section class="article-section printbreak" id="rotation">
+<h2>Plan the next three lessons at the point of selection</h2>
+<p>Use four productive targets per lesson as a manageable starting point, with up to four optional extension items and other items treated as receptive. These numbers are planning choices, not experimental thresholds. Before teaching the new set, scan the titles, texts and discussion outcomes of the next three lessons. Identify where the same communicative functions will be useful.</p>
+<p>For example, set A from a transport unit might include <em>come at a cost</em>, <em>a viable alternative</em>, <em>a sticking point</em> and <em>a knock-on effect</em>. They respectively express a disadvantage attached to a benefit, a feasible option, an obstacle to agreement and a secondary consequence. These are illustrative selection candidates; actual targets should be taken from verified course input and checked against the learners' existing knowledge.</p>
+<div class="table-wrap matrix"><table><thead><tr><th>Lesson</th><th>New input and focus</th><th>Start of lesson</th><th>Later conversation</th></tr></thead><tbody>
+<tr><td data-label="Lesson">1 · Transport</td><td data-label="New input and focus">A: 4 core + optional extension.</td><td data-label="Start of lesson">Review previous course set as usual.</td><td data-label="Later conversation">A: supported → independent use in same domain.</td></tr>
+<tr><td data-label="Lesson">2 · Work</td><td data-label="New input and focus">B: 4 new core items.</td><td data-label="Start of lesson">A: recall all 4 with meaning cues, then reveal forms.</td><td data-label="Later conversation">A: 1–2 where useful; B receives the main practice.</td></tr>
+<tr><td data-label="Lesson">3 · Education</td><td data-label="New input and focus">C: 4 new core items.</td><td data-label="Start of lesson">B: recall all 4; brief A contact only if natural.</td><td data-label="Later conversation">C: main practice; A/B available without a list.</td></tr>
+<tr><td data-label="Lesson">4 · Consumer choices</td><td data-label="New input and focus">D: 4 new core items.</td><td data-label="Start of lesson">C: recall 4; A: 2–3 relevant expressions in lead-in, three lessons after introduction.</td><td data-label="Later conversation">D: main focus; 1–2 expressions from an older monthly set if suitable.</td></tr>
+</tbody></table></div>
+<p class="cap">A rolling example for four consecutive lessons. A, B, C and D are lexical sets, not learner groups. The numbers specify selected review targets, not required utterances. No separate review block is needed for every set.</p>
+<p>In Lesson 4, for instance, select <em>a viable alternative</em> and <em>come at a cost</em> if the existing topic concerns evaluating options. Leave <em>a sticking point</em> for a discussion involving disagreement. The selection rule is functional relevance, not whether an item is due according to a rigid calendar. This is how teachers can <strong>allocate limited classroom time</strong> without losing older vocabulary.</p>
+</section>
+<section class="article-section printbreak" id="lesson">
+<h2>Where recycling fits in a 90-minute lesson</h2>
+<p>Here is Lesson 4 in more detail. Reuse an existing input text and its discussion or speaking activity. The only preparation change is to mark the appropriate lexical sets beside the relevant stages. Do not write a separate scenario for every target.</p>
+<div class="table-wrap matrix"><table><thead><tr><th>Stage</th><th>Time</th><th>Lexical focus and decision</th></tr></thead><tbody>
+<tr><td data-label="Stage">Retrieval warm-up</td><td data-label="Time">7 min</td><td data-label="Lexical focus">C (previous lesson): 4 items. Meaning-to-form recall, then reveal and check.</td></tr>
+<tr><td data-label="Stage">Communicative lead-in</td><td data-label="Time">8 min</td><td data-label="Lexical focus">A (three lessons back): select 2–3 expressions compatible with the new topic. Keep the forms hidden initially.</td></tr>
+<tr><td data-label="Stage">Meaning-focused input</td><td data-label="Time">17 min</td><td data-label="Lexical focus">Original text/video. Understand content first; explain receptive items only where needed.</td></tr>
+<tr><td data-label="Stage">Lexical focus</td><td data-label="Time">12 min</td><td data-label="Lexical focus">D: 4 core expressions. Form, meaning and one useful pattern; extensions optional.</td></tr>
+<tr><td data-label="Stage">Supported practice</td><td data-label="Time">10 min</td><td data-label="Lexical focus">D: a suitable existing activity with lexical support; check the important distinctions.</td></tr>
+<tr><td data-label="Stage">Independent retrieval</td><td data-label="Time">7 min</td><td data-label="Lexical focus">D: remove visible forms, retain meaning cues. Restore only necessary cues if retrieval repeatedly fails.</td></tr>
+<tr><td data-label="Stage">Meaning-focused output</td><td data-label="Time">19 min</td><td data-label="Lexical focus">D plus 1–2 older monthly expressions if the existing discussion naturally calls for them. No compulsory list.</td></tr>
+<tr><td data-label="Stage">Feedback and second attempt</td><td data-label="Time">7 min</td><td data-label="Lexical focus">Retrieve or reformulate a selected missed opportunity; then repeat a short part of the output.</td></tr>
+<tr><td data-label="Stage">Closure</td><td data-label="Time">3 min</td><td data-label="Lexical focus">One useful expression and its meaning; set next review.</td></tr>
+</tbody></table></div>
+<p class="cap">Total: 90 minutes. Example allocation, not a validated universal timetable.</p>
+<p>Homework (20–25 minutes): brief retrieval of the four D items; a short authentic input from another topic with a compatible communicative function; then a short spoken or written response with no visible list. Add two A items for a short mixed recall only if the workload permits. Extensions remain optional; receptive items can return naturally through comprehension.</p>
+</section>
+<section class="article-section printbreak" id="diagnosis">
+<h2>What to watch for, without a tracking sheet</h2>
+<p>During the normal discussion, distinguish three observations: a learner selects an appropriate expression without being prompted; a learner finds it after a meaning cue; or a learner communicates effectively through a paraphrase. The third is a successful communicative outcome but does not demonstrate independent access to that particular expression.</p>
+<p>If several learners cannot retrieve a current set even with meaning cues, keep it in the next warm-up and reduce the incoming productive set. If most can retrieve it with cues, move on to the planned new set and let the old expressions surface in relevant contexts. If an expression has no natural place in the next discussion, postpone it rather than forcing it.</p>
+<p>A monthly return can be handled by rotating one small older set into the output stage every few lessons. Only two relevant expressions need to be considered when designing that stage. This group-level observation is deliberately light: it cannot measure every learner's mastery, but it can <strong>inform subsequent decisions</strong> without recording individual performance during class.</p>
+<div class="note lilac"><strong>The reusable preparation rule.</strong> When you select vocabulary, enter its category, function and two plausible future topics. For each new lesson, take the previous set for retrieval, a set from three lessons earlier for the lead-in, and at most one older set for a relevant output opportunity. New material still occupies the majority of the lesson.</div>
+<p>The distinction behind this plan is crucial: meeting a word in several texts may enrich knowledge of its meaning; repeatedly retrieving it from different communicative intentions may improve access in speech. The plan combines these possibilities, but neither an accurate classroom recall response nor mere exposure demonstrates durable, spontaneous use. The next issue considers how much vocabulary can realistically receive this depth of practice.</p>
+<h3>Glossary</h3>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td><strong>Contextual diversity</strong></td><td>How many different contexts a word appears in.</td></tr>
+<tr><td><strong>Semantic function</strong></td><td>What a word or phrase contributes to the meaning of a message.</td></tr>
+<tr><td><strong>Incidental learning</strong></td><td>Learning vocabulary while doing something else, such as reading for information.</td></tr>
+<tr><td><strong>Meaning recall</strong></td><td>Remembering a word's meaning without being shown the possible answers.</td></tr>
+<tr><td><strong>Effect size</strong></td><td>A measure of the magnitude of a difference or relationship.</td></tr>
+</tbody></table></div>
+</section>
+<section class="article-section printbreak" id="english">
+<h2>Academic English</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>retain the underlying meaning</strong></td><td>Keep the basic idea unchanged.</td><td data-label="Example"><em>The translation retains the underlying meaning despite a change in structure.</em></td></tr>
+<tr><td><strong>hold X constant</strong></td><td>Keep a factor the same.</td><td data-label="Example"><em>The researchers held the task length constant.</em></td></tr>
+<tr><td><strong>interpret X in light of Y</strong></td><td>Understand X while considering Y.</td><td data-label="Example"><em>We should interpret these scores in light of the learners' prior knowledge.</em></td></tr>
+<tr><td><strong>allocate limited time</strong></td><td>Decide how to use the available time.</td><td data-label="Example"><em>The team must allocate limited time to the most urgent issues.</em></td></tr>
+<tr><td><strong>inform subsequent decisions</strong></td><td>Help people decide what to do next.</td><td data-label="Example"><em>The pilot data will inform subsequent decisions about the course.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>to a large extent</strong></td><td>Mostly; in a considerable way.</td><td data-label="Example"><em>The success of the scheme depends to a large extent on local support.</em><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7435265/">Frances et al., Introduction, opening paragraph.</a></td></tr>
+<tr><td><strong>with as little as</strong></td><td>Using only a small amount.</td><td data-label="Example"><em>You can make noticeable progress with as little as ten minutes of practice a day.</em><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7435265/">Frances et al., Introduction, second paragraph.</a></td></tr>
+<tr><td><strong>shed light on</strong></td><td>Help explain or understand something unclear.</td><td data-label="Example"><em>The interviews shed light on why people left the organisation.</em><br><a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/effects-of-contextual-diversity-on-incidental-vocabulary-learning/F83A1EB55404E2E07FDC1695B0BC2BAE">Oikawa &amp; Uchihara, Literature review: Contextual diversity and vocabulary learning.</a></td></tr>
+<tr><td><strong>not solely determined by</strong></td><td>Not decided by just one factor.</td><td data-label="Example"><em>Job satisfaction is not solely determined by salary.</em><br><a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/effects-of-contextual-diversity-on-incidental-vocabulary-learning/F83A1EB55404E2E07FDC1695B0BC2BAE">Oikawa &amp; Uchihara, Introduction, opening paragraph.</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="article-section printbreak" id="reading">
+<h2>Reading the evidence</h2>
+<p>Two open-access articles; the following places are worth marking in the originals. No additional reading is required to understand this issue.</p>
+<h3>Frances, Martin &amp; Duñabeitia (2020)</h3>
+<p class="source"><a href="https://doi.org/10.1038/s41598-020-70922-1">Official DOI</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7435265/">Open full text, Scientific Reports.</a></p>
+<p><strong>Methods — Materials, Figure 1.</strong> Mark the equal total of eight occurrences and the redistribution of the target sentences. This isolates an important aspect of diversity from sheer frequency.</p>
+<p><strong>Results — Recall task, Figure 3.</strong> Mark the positive effect of diversity alongside the low overall exact recall. A difference between conditions does not mean that either group learned every item.</p>
+<h3>Oikawa &amp; Uchihara (2026)</h3>
+<p class="source"><a href="https://doi.org/10.1017/S0272263126101818">Official DOI</a> · <a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/effects-of-contextual-diversity-on-incidental-vocabulary-learning/F83A1EB55404E2E07FDC1695B0BC2BAE">Open full text, Studies in Second Language Acquisition.</a></p>
+<p><strong>Method — Participants and Vocabulary tests.</strong> Mark the analysed sample and the one-week delayed measure: useful context for evaluating the population and the time scale.</p>
+<p><strong>Discussion — RQ1.</strong> Mark the small and model-dependent advantage for recognition and the authors' caution about baseline vocabulary knowledge. Recall and recognition are different outcomes.</p>
+<h3>Questions for further exploration</h3>
+<p>1. How could a study separate the effect of different surrounding sentences from the effect of different text topics? Examine <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7435265/">Frances et al., Methods — Materials and Figure 1</a>, then consider what would have to remain unchanged in a new comparison.</p>
+<p>2. When might topic variation make vocabulary learning harder rather than easier? Read <a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/effects-of-contextual-diversity-on-incidental-vocabulary-learning/F83A1EB55404E2E07FDC1695B0BC2BAE">Oikawa &amp; Uchihara, Discussion — RQ2</a>, looking for the link between prior vocabulary knowledge and contextual diversity.</p>
+</section></article>
+<footer><span>Linguistics · Issue 19</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

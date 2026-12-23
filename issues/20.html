@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="A practical vocabulary workload for a rolling course."><title>How much new vocabulary can one lesson sustain? | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 20</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#load">Vocabulary load</a><a href="#evidence">Research evidence</a><a href="#planning">Choosing the load</a><a href="#sequence">Three lessons</a><a href="#english">Academic English</a><a href="#reading">Glossary and reading</a></div></details></nav><article><section id="load" class="article-section">
+<h1>How much new vocabulary can one lesson sustain?</h1>
+<p class="deck">Vocabulary load is a decision about the next lesson as much as the current one.</p>
+<p>A 90-minute C1 lesson contains a good article, a discussion and twenty expressions worth noticing. There is time to explain all twenty. There is much less time to find out whether learners can retrieve them, use the right grammatical pattern and recognise when the expression is appropriate. The difference becomes painfully clear next week, when the next article brings another twenty.</p>
+<p>Imagine that each new expression needs just one minute of teacher-managed attention at three later lessons. Twenty new items per lesson would eventually create sixty minutes of follow-up work per lesson. The exact figures are hypothetical, but the arithmetic is important. A new lexical target has a cost beyond its initial explanation.</p>
+<p>Start with four productive targets per lesson, as in Issue 19, and decide how many of them deserve protected follow-up. This makes it possible to <strong>prioritise competing demands</strong> while giving students access to richer language. The number of expressions in a text can be considerably larger than the number that the class will practise systematically.</p>
+<h3>Three levels of commitment</h3>
+<div class="table-wrap"><table><thead><tr><th>For a source with 20 candidates</th><th>What the teacher commits to</th></tr></thead><tbody>
+<tr><td data-label="For a source with 20 candidates"><strong>4 core productive</strong></td><td data-label="What the teacher commits to">Teach meaning, form and a useful pattern. Give each an independent recall opportunity. Reserve two as priorities for later contextual use.</td></tr>
+<tr><td data-label="For a source with 20 candidates"><strong>4 productive extension</strong></td><td data-label="What the teacher commits to">Make examples and patterns available. Encourage voluntary use. Promote an item to core later if a real need emerges.</td></tr>
+<tr><td data-label="For a source with 20 candidates"><strong>6 receptive</strong></td><td data-label="What the teacher commits to">Clarify meanings needed for the input. Revisit through reading or listening when relevant. No scheduled production requirement.</td></tr>
+<tr><td data-label="For a source with 20 candidates"><strong>6 unselected</strong></td><td data-label="What the teacher commits to">Leave in the source. Explain individually if comprehension requires it.</td></tr></tbody></table></div>
+<p class="cap">A proposed allocation for one source. These are selection categories, not proficiency labels or validated numerical thresholds.</p>
+<p>For example (illustrative), <em>come at a cost</em> can be a core item if learners understand its meaning but rarely retrieve it and the next lessons involve evaluating choices. A topic-specific term may be important for understanding the same text and remain receptive. The distinction is between receptive knowledge (recognising language) and productive knowledge (being able to use it). An expression already available in speech can return as old vocabulary without using up a new-core slot.</p>
+</section>
+<section id="evidence" class="article-section">
+<h2>What does a larger dose of practice buy?</h2>
+<p>In one study, Nakata (2017) asked 98 Japanese learners of English to learn 16 English–Japanese pairs, a method known as paired-associate learning. Participants attempted retrieval one, three, five or seven times per item. Tests of form and meaning followed immediately, a week later and after four weeks. The groups that made five or seven attempts achieved better test scores than those that made fewer attempts.</p>
+<p>However, a teacher needs to <strong>weigh the benefits against the costs</strong>. The groups differed in time-on-task, so Nakata also calculated an efficiency score: test points per minute of learning.</p>
+<div class="table-wrap"><table><thead><tr><th>Retrievals per item</th><th>Mean study time</th><th>Immediate productive score per minute</th></tr></thead><tbody>
+<tr><td data-label="Retrievals per item">1</td><td data-label="Mean study time">6.48 min</td><td data-label="Immediate productive score per minute">1.45</td></tr>
+<tr><td data-label="Retrievals per item">3</td><td data-label="Mean study time">12.03 min</td><td data-label="Immediate productive score per minute">0.90</td></tr>
+<tr><td data-label="Retrievals per item">5</td><td data-label="Mean study time">17.98 min</td><td data-label="Immediate productive score per minute">0.87</td></tr>
+<tr><td data-label="Retrievals per item">7</td><td data-label="Mean study time">22.82 min</td><td data-label="Immediate productive score per minute">0.68</td></tr></tbody></table></div>
+<p class="cap">Nakata (2017), author manuscript, Results: Efficiency, pp. 20–21 and Table 3, p. 40; strict scoring. Each group studied the same 16 items. Mean ratios, not the number of items guaranteed per minute in a classroom.</p>
+<p>The single-retrieval condition was more efficient on most measures. For strictly scored delayed productive tests, its advantage was not statistically established. Dividing test scores by time estimates efficiency; it does not directly test what would happen if learners spent identical periods on different numbers of words. Nor do bilingual pair tests measure spontaneous conversation.</p>
+<p class="source">Nakata, T. (2017). <a href="https://doi.org/10.1017/S0272263116000280">Does repeated practice make perfect?</a> <i>Studies in Second Language Acquisition</i>, 39(4), 653–679. <a href="https://www.researchgate.net/publication/304011601_Does_repeated_practice_make_perfect_The_effects_of_within-session_repeated_retrieval_on_second_language_vocabulary_learning">Author-shared manuscript</a>, Results and Pedagogical implications.</p>
+<p>There is another reason to avoid treating four as a magic number. Nakata and Webb (2016) compared practice of twenty words in groups of four, ten or twenty. When the gaps between encounters were similar, the grouping itself made little difference. Their second experiment suggested that spacing mattered more. The published abstract supports this limited conclusion. Grouping a list and limiting the number of new productive targets are different decisions.</p>
+<p class="source">Nakata &amp; Webb (2016). <a href="https://doi.org/10.1017/S0272263115000236">Does studying vocabulary in smaller sets increase learning?</a> <i>Studies in Second Language Acquisition</i>, 38(3), 523–552. Publisher abstract, Experiments 1 and 2.</p>
+<p>These studies support an economical question: what useful learning opportunity would another repetition replace? They do not establish an optimum number of new phrases for an advanced speaking lesson.</p>
+</section>
+<section id="planning" class="article-section">
+<h2>How to allocate four slots</h2>
+<p>Spend about seven minutes with the materials for the next three lessons. On the current text or coursebook page, mark the expressions that are likely to enrich what learners can already say. Check each against three criteria: a meaningful contribution beyond a familiar alternative, usefulness in at least two future topics, and a pattern that can be taught accurately in the time available.</p>
+<p>For a typical selection, choose two expressions learners may already recognise but rarely use, and two that are substantially new. The former can usually move to retrieval sooner; the latter may require a fuller introduction. For example, a learner might understand <em>a sticking point</em> on hearing it but need to practise its singular/plural forms and the construction <em>a sticking point in negotiations</em>. An expression with an unfamiliar sense, pronunciation and multiple usage restrictions can occupy two planning slots. Treat this as a rough workload estimate.</p>
+<p>Reserve the rest for extension and comprehension. Do not count every unknown word as an active-learning target. If the lesson contains demanding grammar, difficult listening or unfamiliar content, select two core expressions and keep the others available as extension. If learners already understand and can recall all four candidates, consider promoting one extension expression instead.</p>
+<h3>Keep the extra vocabulary useful</h3>
+<p>Extension items should meet the same criteria as core items, with slightly lower urgency or relevance to the forthcoming lessons. A short dictionary example and a source link are enough for independent selection. For receptive items, teach the sense needed in the original passage, preferably with its immediate collocation. If the same expression recurs in another unit and learners have reason to use it, reconsider its category. There is no need to test the entire receptive list every week.</p>
+<h3>How the numbers accumulate</h3>
+<div class="table-wrap"><table><thead><tr><th>Steady-state contact</th><th>At 4 core new per lesson</th><th>At 8 core new per lesson</th></tr></thead><tbody>
+<tr><td data-label="Steady-state contact">Previous lesson: all core</td><td data-label="At 4 core new per lesson">4</td><td data-label="At 8 core new per lesson">8</td></tr>
+<tr><td data-label="Steady-state contact">Three lessons back: half</td><td data-label="At 4 core new per lesson">2</td><td data-label="At 8 core new per lesson">4</td></tr>
+<tr><td data-label="Steady-state contact">Older set: half</td><td data-label="At 4 core new per lesson">2</td><td data-label="At 8 core new per lesson">4</td></tr>
+<tr><td data-label="Steady-state contact"><strong>Planned old-item contacts</strong></td><td data-label="At 4 core new per lesson"><strong>8</strong></td><td data-label="At 8 core new per lesson"><strong>16</strong></td></tr>
+</tbody></table></div>
+<p class="cap">Illustrative count of distinct scheduled items in a rolling cycle, assuming each set receives those three later contacts. It does not count how many learners actually retrieve each item.</p>
+<p>Eight items can be sampled in three portions of a lesson. Sixteen could consume much more attention, especially if learners need feedback. The teacher can <strong>set an upper limit on</strong> planned review rather than guaranteeing repeated production of every item taught.</p>
+</section>
+<section id="sequence" class="article-section">
+<h2>Three lessons when recall is uneven</h2>
+<p>Suppose the previous lesson introduced set P, four core expressions. Plan the next three lessons together. Use A, B and C for their possible new sets. If two P items prove difficult during the next warm-up, repair the old forms and defer two of the planned A items. Here is how that adjustment changes the whole sequence.</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Lesson 1</th><th>Lesson 2</th><th>Lesson 3</th></tr></thead><tbody>
+<tr><td data-label="Stage">7 min<br>Retrieval</td><td data-label="Lesson 1">P: 4; repair 2 within time</td><td data-label="Lesson 2">A: 2; P: 2 repaired items</td><td data-label="Lesson 3">B: 4</td></tr>
+<tr><td data-label="Stage">8 min<br>Lead-in</td><td data-label="Lesson 1">2 items from 3 lessons back</td><td data-label="Lesson 2">2 from next older set</td><td data-label="Lesson 3">P: 2 relevant items</td></tr>
+<tr><td data-label="Stage">17 min<br>Input</td><td data-label="Lesson 1">Existing source; receptive glosses</td><td data-label="Lesson 2">Existing source</td><td data-label="Lesson 3">Existing source</td></tr>
+<tr><td data-label="Stage">29 min<br>Lexical focus, supported practice, independent recall</td><td data-label="Lesson 1"><strong>2 A</strong>, defer 2 to extension; use spare practice time for P</td><td data-label="Lesson 2"><strong>4 B</strong>, if A recall is satisfactory</td><td data-label="Lesson 3"><strong>4 C</strong>, if B recall is satisfactory</td></tr>
+<tr><td data-label="Stage">19 min<br>Output</td><td data-label="Lesson 1">A + one monthly item</td><td data-label="Lesson 2">B + one monthly item</td><td data-label="Lesson 3">C + one monthly item</td></tr>
+<tr><td data-label="Stage">10 min<br>Feedback, second attempt, closure</td><td data-label="Lesson 1">One P or A difficulty; retry</td><td data-label="Lesson 2">One B difficulty; retry</td><td data-label="Lesson 3">One C difficulty; retry</td></tr>
+</tbody></table></div>
+<p class="cap">90 minutes each. Illustrative planning matrix, not student-facing exercises. Assumes two lessons per week and adequate progress in Lessons 2–3. Existing input and discussion remain central. An old item enters the discussion only if its meaning fits.</p>
+<p>In this example, ten expressions receive planned new productive work over three lessons, instead of twelve. The deferred expressions remain accessible in the extension bank. They are eligible for promotion later, but do not automatically accumulate as overdue work.</p>
+<p>To decide whether to resume the usual load, use the first seven minutes of the next lesson. Ask pairs to retrieve the previous core meanings independently, then reveal forms and check. If several pairs need extensive explanation or cannot recall more than half, treat that as a reason to reduce the next core set by one or two. If most pairs can recover the forms with meaning cues, continue with four. This is a practical group-level decision rule and cannot measure individual mastery.</p>
+<p>Once the forms are reasonably accessible, retain the original discussion and reduce visible lexical support. Observe whether a learner selects an appropriate expression without a word list. If no one has reason to express that meaning, there has been no valid opportunity to diagnose transfer. If learners paraphrase, the communicative result may be successful even though access to the target remains untested. A single observed success cannot <strong>provide conclusive evidence of</strong> acquisition.</p>
+<h3>What belongs in homework?</h3>
+<p>Reserve roughly 5–7 minutes of a 20–25-minute assignment for attempting the current core forms before checking them and for two recently difficult forms if needed. Use a short existing article or video for another encounter with the topic and ask for a brief meaning-focused response linked to the following lesson. An optional extension bank can be offered for learners who want more. Avoid preparing a compulsory recall test for all the receptive items. Keep the next class's independent retrieval as scheduled.</p>
+<p>If two consecutive lessons begin with substantial repair, lower the incoming core count until the routine fits the available time. If review is consistently short and use is appropriate, add one core expression and observe the next two lessons. This allows workload to <strong>vary in response to</strong> classroom evidence. The target is a manageable rate of new learning alongside increasing access to older language.</p>
+<p class="small">Next issue: homework design — which activity can prepare the next lesson without duplicating classroom practice?</p>
+</section>
+<section id="english" class="article-section">
+<h2>English for research and discussion</h2>
+<h3>Academic English</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>prioritise competing demands</strong></td><td data-label="Definition">Decide which of several needs is most important.</td><td data-label="Example"><em>We need to prioritise competing demands on classroom time.</em></td></tr>
+<tr><td data-label="Expression"><strong>weigh the benefits against the costs</strong></td><td data-label="Definition">Compare advantages with what they require.</td><td data-label="Example"><em>The committee weighed the benefits against the costs.</em></td></tr>
+<tr><td data-label="Expression"><strong>set an upper limit on</strong></td><td data-label="Definition">Decide the maximum allowed amount.</td><td data-label="Example"><em>We set an upper limit on the length of each interview.</em></td></tr>
+<tr><td data-label="Expression"><strong>provide conclusive evidence of</strong></td><td data-label="Definition">Show something clearly enough to settle a question.</td><td data-label="Example"><em>The results do not provide conclusive evidence of transfer.</em></td></tr>
+<tr><td data-label="Expression"><strong>vary in response to</strong></td><td data-label="Definition">Change when something else changes.</td><td data-label="Example"><em>Response times vary in response to task demands.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>fall short of</strong></td><td data-label="Definition">Fail to reach a required level.</td><td data-label="Example"><em>The proposal fell short of our expectations.</em><br><a href="https://www.researchgate.net/publication/304011601_Does_repeated_practice_make_perfect_The_effects_of_within-session_repeated_retrieval_on_second_language_vocabulary_learning">Nakata, manuscript p. 20, Results: Efficiency</a></td></tr>
+<tr><td data-label="Expression"><strong>justify its cost</strong></td><td data-label="Definition">Be valuable enough for what it costs.</td><td data-label="Example"><em>The new subscription hardly justifies its cost.</em><br><a href="https://www.researchgate.net/publication/304011601_Does_repeated_practice_make_perfect_The_effects_of_within-session_repeated_retrieval_on_second_language_vocabulary_learning">Nakata, p. 24, Discussion</a></td></tr>
+<tr><td data-label="Expression"><strong>take something into account</strong></td><td data-label="Definition">Consider a factor when making a decision.</td><td data-label="Example"><em>We need to take travel time into account.</em><br><a href="https://www.researchgate.net/publication/304011601_Does_repeated_practice_make_perfect_The_effects_of_within-session_repeated_retrieval_on_second_language_vocabulary_learning">Nakata, p. 12, rationale for the study</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="reading" class="article-section">
+<h2>Glossary and guided reading</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Productive knowledge</strong></td><td data-label="Definition">Knowledge that helps someone produce a word or phrase.</td></tr>
+<tr><td data-label="Term"><strong>Receptive knowledge</strong></td><td data-label="Definition">Knowledge that helps someone understand language they hear or read.</td></tr>
+<tr><td data-label="Term"><strong>Paired-associate learning</strong></td><td data-label="Definition">Learning linked items, such as a word and its translation.</td></tr>
+<tr><td data-label="Term"><strong>Time-on-task</strong></td><td data-label="Definition">The amount of time spent working on a learning activity.</td></tr>
+<tr><td data-label="Term"><strong>Efficiency score</strong></td><td data-label="Definition">Here, the number of test points divided by the minutes spent learning.</td></tr>
+</tbody></table></div>
+<h3>What to mark in the original</h3>
+<p class="guide"><a href="https://doi.org/10.1017/S0272263116000280">Nakata (2017), DOI</a> · <a href="https://www.researchgate.net/publication/304011601_Does_repeated_practice_make_perfect_The_effects_of_within-session_repeated_retrieval_on_second_language_vocabulary_learning">Author-shared full manuscript</a>. The page numbers below refer to that manuscript, rather than the journal pagination.</p>
+<ol class="guide">
+<li>pp. 12–13, study rationale. Mark the definition of efficiency and note how it differs from a comparison of equal-length lessons.</li>
+<li>pp. 20–21, Results: Efficiency; Table 3, p. 40. Compare immediate scores per minute with the four-week productive measure.</li>
+<li>p. 26, Pedagogical implications. Look for the qualification concerning durable productive knowledge and why further retrieval may be useful.</li>
+</ol>
+<h3>Questions to explore</h3>
+<p class="guide"><strong>1.</strong> How could you compare two lesson designs fairly when one requires twice as much practice time? See <a href="https://www.researchgate.net/publication/304011601_Does_repeated_practice_make_perfect_The_effects_of_within-session_repeated_retrieval_on_second_language_vocabulary_learning">Nakata, pp. 20–21, Results: Efficiency</a>. Consider which outcome you would hold constant and whether a score per minute would answer your question.</p>
+<p class="guide"><strong>2.</strong> How would you distinguish the effect of a smaller practice set from the effect of longer gaps between recalls? See <a href="https://doi.org/10.1017/S0272263115000236">Nakata &amp; Webb, abstract, Experiments 1–2</a>. Identify the variable the researchers held constant in the first experiment and changed in the second.</p>
+</section>
+</article><footer><span>Linguistics · Issue 20</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

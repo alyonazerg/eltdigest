@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="A practical homework sequence for lexical retrieval and transfer."><title>Homework that prepares the next conversation | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 21</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#problem">Why homework needs a next lesson</a><a href="#evidence">Research evidence</a><a href="#design">Design the assignment</a><a href="#cycle">Three-lesson sequence</a><a href="#diagnosis">Classroom evidence</a><a href="#english">Academic English</a><a href="#reading">Glossary and reading</a></div></details></nav><article><section id="problem" class="article-section">
+<h1>Homework that prepares the next conversation</h1>
+<p class="deck">An independent encounter with language can become part of a lesson sequence, rather than a separate vocabulary assignment.</p>
+<p>A student watches an English video, identifies ten useful phrases and writes them down. In the next class, the same student discusses a related issue fluently but uses none of the phrases. The homework was completed, the video understood and the list accurate. What was missing?</p>
+<p>Consider <em>a sticking point</em>, a phrase from Issue 20. A learner may recognise it in a transcript and understand that it refers to something preventing agreement. Later, during a discussion, they may need exactly that meaning but say <em>a problem</em> instead. The meaning was available; the more precise English form was not necessarily accessible. Equally, a learner might choose the simpler expression deliberately. A teacher needs to <strong>distinguish between evidence of</strong> comprehension and evidence of independent word access.</p>
+<p>Homework can serve two different purposes here. It can provide another meaningful encounter with a word, and it can give the learner a reason to retrieve language without seeing it. The two processes can belong to the same short assignment, but they require different kinds of attention.</p>
+<p>Begin planning homework by looking at the next lesson. Ask what information students will need in that lesson, what language has already been taught, and what the homework can prepare so that classroom time is available for interaction. This is especially valuable when a course combines a new topic with vocabulary accumulated over several weeks.</p>
+<h3>Why a word list is insufficient</h3>
+<p>Copying language from a source demonstrates some ability to identify relevant material; it does not demonstrate recall. Even a carefully written summary can conceal dependence on the original wording. In independent retrieval, the source is closed and the learner has to recover the expression from its intended meaning. The conditions of the subsequent speaking task should be less predictable than the homework.</p>
+<p>There is no need to abandon vocabulary lists. Treat a short list as a reference and feedback resource, not as the final evidence of learning.</p>
+</section>
+<section id="evidence" class="article-section">
+<h2>What happens when learners watch with captions?</h2>
+<p>Montero Perez and colleagues (2014) examined 133 Flemish undergraduates learning French. They viewed three clips twice under four conditions: no captions, complete captions, selected keywords, or complete captions with marked keywords. Students encountered vocabulary in a comprehension task and took unexpected word tests immediately afterwards. This is a design for studying incidental learning.</p>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Captioned groups compared with no captions</th></tr></thead><tbody>
+<tr><td data-label="Measure">Recognition of the word's form</td><td data-label="Captioned groups compared with no captions">All three captioned groups performed better.</td></tr>
+<tr><td data-label="Measure">Association with the clip</td><td data-label="Captioned groups compared with no captions">All three captioned groups performed better.</td></tr>
+<tr><td data-label="Measure">Recognition of meaning from options</td><td data-label="Captioned groups compared with no captions">Only the keyword and highlighted-keyword groups performed significantly better.</td></tr>
+<tr><td data-label="Measure">Recall of meaning without options</td><td data-label="Captioned groups compared with no captions">No significant group difference was detected.</td></tr>
+</tbody></table></div>
+<p class="cap">Summary of Results, Tables 10–11, pp. 130–131. Vocabulary analyses used 122 complete test records. Mean meaning-recall learning ratios were approximately 0.13–0.16 across conditions (Table 10).</p>
+<p>The pattern matters: exposure to written forms and successful recognition do not guarantee the ability to recall a meaning, much less produce a form. The authors also note that a written test may favour students who saw written words. The experiment did not measure delayed oral use. Captions are therefore an available support, not a certificate of productive learning.</p>
+<p class="source">Montero Perez, M., Peters, E., Clarebout, G., &amp; Desmet, P. (2014). Effects of captioning on video comprehension and incidental vocabulary learning. <i>Language Learning &amp; Technology</i>, 18(1), 118–141. <a href="https://doi.org/10.64152/10125/44357">DOI and journal record</a> · <a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=13">University repository, Results</a>.</p>
+<p>Reading may benefit from an additional lexical component too. Laufer and Rozovski-Roitblat (2015) studied 185 learners over eleven weeks. Their delayed word tests favoured reading accompanied by vocabulary exercises over reading alone or dictionary-assisted reading. The impact of further encounters varied by activity. The published abstract does not establish an optimum homework duration or an effect on conversation.</p>
+<p class="source">Laufer, B., &amp; Rozovski-Roitblat, B. (2015). Retention of new words: Quantity of encounters, quality of task, and degree of knowledge. <i>Language Teaching Research</i>, 19(6), 687–711. <a href="https://doi.org/10.1177/1362168814559797">Official abstract and DOI</a>.</p>
+</section>
+<section id="design" class="article-section">
+<h2>Design the assignment from the next class</h2>
+<p>This practical proposal combines the retrieval and support-fading principles from Issues 12 and 17–20. Allow 20–25 minutes in total, including the input. The timings have not been tested as a package.</p>
+<h3>Choose one source</h3>
+<p>Spend about five minutes selecting an extract, interview or video that adds a useful argument or perspective to the next lesson. A five- to eight-minute clip with accurate English captions, or an article of comparable reading time, is a starting point. Check its difficulty and mobile access.</p>
+<p>Ideally it contains one or two relevant older expressions, but choose the better text if it does not. This helps <strong>take account of</strong> the learning value and the opportunity cost of the material.</p>
+<h3>Three parts of one assignment</h3>
+<div class="table-wrap"><table><thead><tr><th>Estimated time</th><th>Teacher's design decision</th><th>Purpose</th></tr></thead><tbody>
+<tr><td data-label="Estimated time">5 min</td><td data-label="Teacher&#x27;s design decision">4 core items from this lesson and 2 previously difficult items. Meaning cues first; reveal forms only after a genuine attempt.</td><td data-label="Purpose">Independent form recall and immediate self-check.</td></tr>
+<tr><td data-label="Estimated time">9–12 min</td><td data-label="Teacher&#x27;s design decision">One article or video for the next lesson. Allow selective replay or a transcript; keep the main content goal.</td><td data-label="Purpose">Encounter language while obtaining information.</td></tr>
+<tr><td data-label="Estimated time">6–8 min</td><td data-label="Teacher&#x27;s design decision">Close the source. Save a brief content note for next class and up to 2 useful lexical discoveries from the source with their meaning and location; reopen to verify accuracy.</td><td data-label="Purpose">Prepare meaning-focused output and check the new lexical form.</td></tr>
+</tbody></table></div>
+<p class="cap">Suggested total: 20–25 minutes. The counts and time slots are flexible design estimates, not research-derived thresholds.</p>
+<p>Choose lexical discoveries by meaning. Identify an idea useful for the next discussion, then locate how the speaker or writer expresses it. Save the verified phrase, sense, one collocation and paragraph or timestamp. If nothing fits, leave it blank. A discovery remains a candidate for later selection, not another compulsory target.</p>
+</section>
+<section id="cycle" class="article-section">
+<h2>Two homework links across three lessons</h2>
+<p>Imagine consecutive lessons L1, L2 and L3, with L1 introducing four core expressions (set A). L2 introduces four more (B), and L3 contains the next set (C). The aim is to use homework to bridge lessons, while preserving the recent and older review slots.</p>
+<div class="table-wrap"><table><thead><tr><th>When</th><th>What receives attention</th><th>How it enters the next lesson</th></tr></thead><tbody>
+<tr><td data-label="When">Lesson 1</td><td data-label="What receives attention">A: four core items. Earlier material returns in retrieval and discussion.</td><td data-label="How it enters the next lesson">Reserve the two next review slots; identify the next topic.</td></tr>
+<tr><td data-label="When">Homework 1</td><td data-label="What receives attention">A: four items + two difficult older forms. One short article for L2.</td><td data-label="How it enters the next lesson">Carry a brief content note and at most two lexical candidates.</td></tr>
+<tr><td data-label="When">Lesson 2</td><td data-label="What receives attention">Retrieve A before showing the reference. Use the new source in the lead-in. Introduce B.</td><td data-label="How it enters the next lesson">Use A only where meanings fit; select B independently of the size of the class's candidate list.</td></tr>
+<tr><td data-label="When">Homework 2</td><td data-label="What receives attention">B: four items + two selected A items (not all eight). A short captioned video for L3, with a different viewpoint.</td><td data-label="How it enters the next lesson">Carry content information and check two source-based discoveries.</td></tr>
+<tr><td data-label="When">Lesson 3</td><td data-label="What receives attention">Retrieve B; use selected older items in appropriate contexts. Introduce C.</td><td data-label="How it enters the next lesson">Schedule two A items for a later return; do not make A disappear after one week.</td></tr>
+</tbody></table></div>
+<p class="cap">Illustrative teacher planning sequence, not a student-facing task. A, B and C represent lexical sets already selected from existing material. The old-item slots remain adaptable to topic relevance.</p>
+<p>Prepare both assignments together. A practical advantage is that the teacher can inspect the next two sources once, then select which meanings will genuinely be useful later. This avoids assigning an entire extra list each time an excellent article appears.</p>
+<p>Suppose a previous set contained <em>come at a cost</em>. It can help discuss the disadvantages of a decision in many domains. A word naming a specific technical object, in contrast, might matter only for understanding one source. These are illustrative examples of the selection criteria, not corpus examples. Include the first in the return queue when the discussion warrants it; leave the second receptive unless another need arises.</p>
+</section>
+<section id="diagnosis" class="article-section">
+<h2>Use the first minutes of class to test what carried over</h2>
+<p>In the first five to seven minutes, keep the reference hidden. Listen to a sample of pairs recovering the previous core forms from meanings. Reveal the reference and allow a brief repair. If a substantial part of the class still needs the full list, keep support available during a short practice stage and reduce the incoming active set if necessary. If most can recover the forms with simple meaning cues, continue with the planned load.</p>
+<p>Next, use the prepared content note as a basis for interaction in the existing lead-in or discussion. Do not ask each student to reproduce the whole video or article. The useful evidence is whether they can bring information from the source into a new exchange, including a different angle or a response to another speaker. This offers an opportunity to <strong>assess the extent to which</strong> the homework supported a classroom goal.</p>
+<h3>What to observe instead of marking every item</h3>
+<div class="table-wrap"><table><thead><tr><th>Observation</th><th>Interpretation and next step</th></tr></thead><tbody>
+<tr><td data-label="Observation">Correct copy or completed list</td><td data-label="Interpretation and next step">Evidence of completion; little evidence of memory without the source. Keep a recall opportunity.</td></tr>
+<tr><td data-label="Observation">Form recovered from a meaning cue</td><td data-label="Interpretation and next step">Evidence of cued productive access. Try a later context without the cue.</td></tr>
+<tr><td data-label="Observation">Appropriate choice in a new discussion</td><td data-label="Interpretation and next step">Stronger evidence of transfer when no lexical prompt was visible. Revisit later.</td></tr>
+<tr><td data-label="Observation">No target use in discussion</td><td data-label="Interpretation and next step">Check whether the meaning was relevant. If it was, note one shared difficulty; if not, do not interpret absence as failure.</td></tr>
+</tbody></table></div>
+<p class="cap">A group-level diagnostic guide. Do not infer individual mastery from a sample or from missing homework.</p>
+<p>Review a few independently chosen source expressions. Give brief feedback on a pattern or register restriction. Promote a phrase to core only if it meets Issue 13's criteria and there is room; leave other items as extension or receptive language.</p>
+<p>A short assignment with a classroom use may <strong>yield meaningful evidence</strong> where a large task whose answers never influence the lesson does not. Completion matters administratively, but separate it from evidence of learning.</p>
+<p>Across this week's module, spacing, mixing, changing context and regulating load have been separate decisions. Homework should <strong>complement existing provision</strong>, not create a second syllabus of words that never return.</p>
+<p class="small">Next issue: backward design — planning a lesson from the evidence that would show its intended outcome.</p>
+</section>
+<section id="english" class="article-section">
+<h2>English for research and discussion</h2>
+<h3>Academic English</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>distinguish between evidence of X and Y</strong></td><td data-label="Definition">Tell two kinds of evidence apart.</td><td data-label="Example"><em>We should distinguish between evidence of recognition and recall.</em></td></tr>
+<tr><td data-label="Expression"><strong>take account of</strong></td><td data-label="Definition">Consider something when making a decision.</td><td data-label="Example"><em>The analysis takes account of prior knowledge.</em></td></tr>
+<tr><td data-label="Expression"><strong>assess the extent to which</strong></td><td data-label="Definition">Find out how much or how far something is true.</td><td data-label="Example"><em>The interviews assess the extent to which learners use the feedback.</em></td></tr>
+<tr><td data-label="Expression"><strong>yield meaningful evidence</strong></td><td data-label="Definition">Produce useful information that helps answer a question.</td><td data-label="Example"><em>A delayed test may yield more meaningful evidence.</em></td></tr>
+<tr><td data-label="Expression"><strong>complement existing provision</strong></td><td data-label="Definition">Add something useful to what is already offered.</td><td data-label="Example"><em>Online materials complement existing provision.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>as a by-product of</strong></td><td data-label="Definition">As an extra result of doing something else.</td><td data-label="Example"><em>They became friends as a by-product of working together.</em><br><a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=2">Montero Perez et al., p. 119, Introduction</a></td></tr>
+<tr><td data-label="Expression"><strong>be left with very little time</strong></td><td data-label="Definition">Have almost no time remaining.</td><td data-label="Example"><em>We were left with very little time to discuss the budget.</em><br><a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=17">Montero Perez et al., p. 134, Discussion</a></td></tr>
+<tr><td data-label="Expression"><strong>to some extent</strong></td><td data-label="Definition">Partly; not completely.</td><td data-label="Example"><em>The new policy has worked to some extent.</em><br><a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=18">Montero Perez et al., p. 135, Conclusion and Limitations</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="reading" class="article-section">
+<h2>Glossary and guided reading</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Independent retrieval</strong></td><td data-label="Definition">Remembering language without seeing the answer.</td></tr>
+<tr><td data-label="Term"><strong>Form recognition</strong></td><td data-label="Definition">Identifying a word you have seen or heard before.</td></tr>
+<tr><td data-label="Term"><strong>Meaning recall</strong></td><td data-label="Definition">Remembering what a word means without a list of possible meanings.</td></tr>
+<tr><td data-label="Term"><strong>Incidental learning</strong></td><td data-label="Definition">Learning language while doing something whose main goal is not learning that language.</td></tr>
+<tr><td data-label="Term"><strong>Opportunity cost</strong></td><td data-label="Definition">The value of something you could have done instead.</td></tr>
+</tbody></table></div>
+<h3>What to mark in the original</h3>
+<p class="guide"><a href="https://www.lltjournal.org/item-detail/686/">Montero Perez et al. (2014), official article record</a> · <a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea">Open full text in the KU Leuven repository</a>. Page references use the published pagination.</p>
+<ol class="guide">
+<li><a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=8">pp. 125–126, Table 4</a>. Look at which information is supplied to the learner in each test. The tests ask for different kinds of knowledge.</li>
+<li><a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=13">pp. 130–131, Tables 10–11</a>. Compare the recognition outcomes against the recall outcome rather than merging them.</li>
+<li><a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=18">p. 135, Conclusion and Limitations</a>. Note how a written outcome measure could be affected by the form of the input.</li>
+</ol>
+<h3>Questions to explore</h3>
+<p class="guide"><strong>1.</strong> How would the findings change if the final test required learners to use words in conversation after one week? Start with <a href="https://lirias.kuleuven.be/retrieve/21efa86e-cfb8-4f2c-bc67-aace724b61ea#page=8">Table 4, pp. 125–126</a> and identify what would have to be changed in the test format and timing.</p>
+<p class="guide"><strong>2.</strong> If two homework groups read equal numbers of word occurrences but spend different amounts of time on vocabulary exercises, how would you design a fair comparison? See <a href="https://doi.org/10.1177/1362168814559797">Laufer &amp; Rozovski-Roitblat (2015), Abstract</a>; distinguish type of practice from number of encounters and consider which additional variable you would need to monitor.</p>
+</section>
+</article><footer><span>Linguistics · Issue 21</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="Backward design for communicative language lessons."><title>Plan the conversation before the lesson | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 22</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#problem">Backward design</a><a href="#research">Research evidence</a><a href="#evidence">Specify the performance</a><a href="#plan">90-minute class</a><a href="#adjust">Let the evidence change the plan</a><a href="#english">Academic English</a><a href="#reading">Glossary and reading</a></div></details></nav><article><section id="problem" class="article-section">
+<h1>Plan the conversation before the lesson</h1>
+<p class="deck">Backward design: choosing classroom activities by the language performance they are meant to make possible.</p>
+<p>A coursebook spread contains an excellent article, a vocabulary exercise and a discussion. All three are worth doing. At the end of the lesson, students answer the discussion questions fluently. Yet the language they needed most was the language they already knew.</p>
+<p>Consider <em>weigh up the options</em> and <em>rule something out</em>. The first describes considering alternatives carefully; the second describes eliminating one. A student can match both expressions to their definitions without becoming better at explaining a decision. Conversely, someone can explain a decision clearly without using either expression.</p>
+<p>This is a problem of lesson design: the declared goal, the evidence of learning and the activities may point in different directions. We need to <strong>distinguish between</strong> covering material and developing a capability. A topic such as consumer choices tells us what the class will discuss; it does not tell us what learners should become better at doing in English.</p>
+<h3>Begin with the last ten minutes</h3>
+<p>In Understanding by Design, Wiggins and McTighe propose deciding on the desired learning before choosing evidence that would demonstrate it, and only then selecting teaching activities. This approach is known as backward design. It originally concerns curriculum units and long-term understanding; applying it to one language lesson is a practical adaptation, not a separately validated method.</p>
+<div class="table-wrap"><table><thead><tr><th>Planning order</th><th>Decision</th></tr></thead><tbody>
+<tr><td data-label="Planning order">1. Intended capability</td><td data-label="Decision">What should learners eventually be able to do independently?</td></tr>
+<tr><td data-label="Planning order">2. Evidence</td><td data-label="Decision">What would actually show that capability, and under what conditions?</td></tr>
+<tr><td data-label="Planning order">3. Activities</td><td data-label="Decision">Which existing materials will prepare learners to produce that evidence?</td></tr>
+</tbody></table></div>
+<p class="cap">A language-lesson adaptation of the framework in McTighe &amp; Wiggins (2014), <a href="https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/ASCD_UBD_whitepaper.pdf#page=3">The Three Stages of Backward Design, pp. 2–5</a>. Activity order in class is different from planning order.</p>
+</section>
+<section id="research" class="article-section">
+<h2>What would count as progress?</h2>
+<p>In a 2026 study, Van Gorp and colleagues followed 80 Chinese college learners (approximately A2–B1) across two semesters. One existing class followed a needs-based, task-organised Business English course; the other followed a textbook-led course with explicit language work and tasks. Both had the same teacher and contact hours.</p>
+<p>The researchers used both a 60-question vocabulary-and-grammar placement test and an assessed spoken product pitch. The speaking task was rated on completion, clarity, organisation and language use. This design helps <strong>capture different dimensions of</strong> development.</p>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Result</th></tr></thead><tbody>
+<tr><td data-label="Evidence">Lexis and grammar test</td><td data-label="Result">Both groups improved; the difference in improvement was not statistically significant.</td></tr>
+<tr><td data-label="Evidence">Spoken task</td><td data-label="Result">The task-organised group made stronger gains on the assessed performance overall.</td></tr>
+</tbody></table></div>
+<p class="cap">Source: Van Gorp et al. (2026), Results: QPT results (Table 1) and Discussion, RQ1. Similar improvement on one measure does not establish statistical equivalence.</p>
+<p>There were only two classes, the curricula differed as well as the teaching methods, and the same speaking assessment was reused. The researchers did not test a backward-designed B2–C1 lesson. The findings cannot isolate backward planning as a cause of the advantage.</p>
+<p class="source">Van Gorp, K., Coss, M. D., Guan, X., Burton, J. D., &amp; Tuzcu, A. (2026). Task-based or task-supported language education? A longitudinal comparative effectiveness study of two pedagogical approaches. <i>Studies in Second Language Acquisition</i>, 48(4), 1191–1223. <a href="https://doi.org/10.1017/S0272263126102034">DOI · official open-access article</a>.</p>
+<p>The methodological lesson is important beyond this study. A test score is evidence about the ability sampled by that test. If the goal is independent language use, testing only recognition creates a gap between the intended skill and the observed one. If the goal is accurate word knowledge, an open discussion alone also leaves a gap: there may have been no reason to use the target expression.</p>
+<p>Good planning therefore needs complementary evidence, rather than a single impressive activity.</p>
+</section>
+<section id="evidence" class="article-section">
+<h2>Specify the performance, not the vocabulary list</h2>
+<p>Take a familiar coursebook discussion in which learners compare alternatives. Before selecting the new words, write a private teacher planning line: learners will be able to justify a choice, explain one significant drawback and respond to a partner's objection, without a displayed lexical list. This describes a capability and the conditions for observing it. It is not a student script or an extra slide.</p>
+<p>Then identify two kinds of evidence. First, the partner can understand the reasons for the choice and the response to the objection. Second, the teacher hears appropriate, independently retrieved language when an opportunity arises. Neither requires every learner to utter a predetermined phrase. A paraphrase may satisfy the first criterion perfectly while leaving evidence for the target form absent.</p>
+<div class="table-wrap"><table><thead><tr><th>What happens</th><th>What can be inferred</th></tr></thead><tbody>
+<tr><td data-label="What happens">Appropriate phrase with list visible</td><td data-label="What can be inferred">Supported production; not independent retrieval.</td></tr>
+<tr><td data-label="What happens">Appropriate phrase with no list</td><td data-label="What can be inferred">Direct evidence of independent use on this occasion.</td></tr>
+<tr><td data-label="What happens">Successful paraphrase</td><td data-label="What can be inferred">Communication succeeded; access to the target form remains uncertain.</td></tr>
+<tr><td data-label="What happens">No need for the relevant meaning</td><td data-label="What can be inferred">No relevant lexical evidence. Do not treat absence as failure.</td></tr>
+</tbody></table></div>
+<p class="cap">A diagnostic distinction adapted for classroom use; these are interpretations of observations, not proficiency grades.</p>
+<p>To make the intended performance observable, retain the coursebook's discussion topic but give the existing task a clear outcome. A joint choice, a ranked list or a reasoned conclusion lets learners know whether they have completed the task. Select language that helps express the reasons, contrast the alternatives or resolve disagreement. This is how the objective can <strong>inform the selection of</strong> vocabulary.</p>
+<p>Keep the lexical target narrower than the speaking target. Four useful new expressions might be enough to prioritise in one meeting; other interesting expressions from the source can remain optional or receptive. The figure is a planning choice, not a universal capacity limit.</p>
+</section>
+<section id="plan" class="article-section">
+<h2>Work backwards through a 90-minute class</h2>
+<p>Start with the existing discussion, then work back through the spread. Choose the article or audio that supplies useful information, the lexical expressions that help with the final decision, and the shortest practice that prepares access to them. The following is a flexible sequence, not a new set of student exercises.</p>
+<div class="table-wrap"><table><thead><tr><th>Class time</th><th>Use existing material</th><th>Why it stays</th></tr></thead><tbody>
+<tr><td data-label="Class time">0–7 min</td><td data-label="Use existing material">Recover four recent items from meaning cues before showing forms.</td><td data-label="Why it stays">Refresh language from the previous class.</td></tr>
+<tr><td data-label="Class time">7–15 min</td><td data-label="Use existing material">Use the lead-in; select two relevant items from two or three classes back, without displaying a list.</td><td data-label="Why it stays">Activate earlier language while establishing the new topic.</td></tr>
+<tr><td data-label="Class time">15–33 min</td><td data-label="Use existing material">Keep the text or recording and its main comprehension purpose.</td><td data-label="Why it stays">Acquire the information needed for the eventual discussion.</td></tr>
+<tr><td data-label="Class time">33–46 min</td><td data-label="Use existing material">Examine four new core expressions in context: meaning, construction, typical collocation and limits.</td><td data-label="Why it stays">Make distinctions necessary for accurate choice.</td></tr>
+<tr><td data-label="Class time">46–58 min</td><td data-label="Use existing material">Use selected coursebook practice with the word bank; then cover forms and retrieve from meanings.</td><td data-label="Why it stays">Check whether language can be recovered without visual support.</td></tr>
+<tr><td data-label="Class time">58–75 min</td><td data-label="Use existing material">Use the final discussion with a clear outcome; bring in one or two relevant older expressions if meaning allows.</td><td data-label="Why it stays">Observe independent choice and communication.</td></tr>
+<tr><td data-label="Class time">75–85 min</td><td data-label="Use existing material">Brief feedback, then another turn with less support or a changed condition.</td><td data-label="Why it stays">Give learners an opportunity to apply feedback.</td></tr>
+<tr><td data-label="Class time">85–90 min</td><td data-label="Use existing material">Close the lesson, note what needs to return; assign a short retrieval and input link to the next topic.</td><td data-label="Why it stays">Maintain the three-lesson cycle.</td></tr>
+</tbody></table></div>
+<p class="cap">An adaptation of Issues 12–21. In planning order, design 58–75 first, then its prerequisites. In teaching order, read from top to bottom. Minutes and item counts are adjustable.</p>
+<p>If two activities practise the same thing with the same support, reserve one for later. The exercise with no purpose in the final performance is the first candidate to shorten or move to homework.</p>
+</section>
+<section id="adjust" class="article-section">
+<h2>Let the evidence change the plan</h2>
+<p>Before moving to the final discussion, listen to a few pairs during the no-list stage. If learners can explain meanings accurately but keep searching for the forms, extend independent recall for two minutes and provide form feedback. If they cannot distinguish the meanings, return briefly to contextual contrast. If most sampled pairs recover the forms and use them appropriately, remove the list. Do not require perfect recall from everyone before allowing conversation.</p>
+<p>During the final discussion, avoid counting every target word for every student. Sample a few pairs and identify a recurring pattern. Ask whether the group struggled with conceptual distinctions, form retrieval or merely lacked a natural occasion for the expression. This makes it possible to <strong>make an informed judgement about</strong> the next lesson without interrupting the conversation.</p>
+<div class="table-wrap"><table><thead><tr><th>Observation</th><th>Next preparation decision</th></tr></thead><tbody>
+<tr><td data-label="Observation">Several learners needed a word bank.</td><td data-label="Next preparation decision">Return those items in the next warm-up as meaning-to-form recall.</td></tr>
+<tr><td data-label="Observation">Forms were remembered but meanings confused.</td><td data-label="Next preparation decision">Retain a short contextual contrast; avoid adding more near-synonyms immediately.</td></tr>
+<tr><td data-label="Observation">Independent use observed.</td><td data-label="Next preparation decision">Revisit the relevant meanings in an altered context after two or three lessons.</td></tr>
+<tr><td data-label="Observation">Little opportunity to use the items.</td><td data-label="Next preparation decision">Find a more suitable later topic; mark as not yet observed.</td></tr>
+</tbody></table></div>
+<h3>Protect the next lesson, too</h3>
+<p>For homework, use two to four new core expressions and one or two weak older ones for recall, followed by short input that contributes something to the next class (Issue 21). Do not ask for a second long essay simply to demonstrate all the words again. In the next two lessons, arrange another chance to use the language independently, not only to remember its meaning. This helps <strong>avoid drawing conclusions from</strong> a single performance.</p>
+<p>One weekly planning decision unites the previous five issues: reserve separate places for retrieval of recent vocabulary, older lexical choices during the lead-in and later transfer in the output. Backward design gives those slots a reason to exist. It also gives the teacher a reason to omit material when time is limited.</p>
+</section>
+<section id="english" class="article-section">
+<h2>Academic English</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>distinguish between</strong></td><td data-label="Definition">Recognise a difference between two things.</td><td data-label="Example"><em>We should distinguish between accuracy and speed.</em></td></tr>
+<tr><td data-label="Expression"><strong>capture different dimensions of</strong></td><td data-label="Definition">Represent different aspects of something.</td><td data-label="Example"><em>These measures capture different dimensions of language ability.</em></td></tr>
+<tr><td data-label="Expression"><strong>inform the selection of</strong></td><td data-label="Definition">Help decide what to choose.</td><td data-label="Example"><em>Interview data will inform the selection of participants.</em></td></tr>
+<tr><td data-label="Expression"><strong>make an informed judgement about</strong></td><td data-label="Definition">Make a decision based on relevant evidence.</td><td data-label="Example"><em>We need more data to make an informed judgement about the intervention.</em></td></tr>
+<tr><td data-label="Expression"><strong>avoid drawing conclusions from</strong></td><td data-label="Definition">Not decide what something means on the basis of insufficient evidence.</td><td data-label="Example"><em>Avoid drawing conclusions from a single observation.</em></td></tr>
+</tbody></table></div>
+<h2>Advanced English from the sources</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>at the outset</strong></td><td data-label="Definition">At the beginning.</td><td data-label="Example"><em>We agreed on the budget at the outset.</em><br/><a href="https://doi.org/10.1017/S0272263126102034">Van Gorp et al., Method: Participants</a></td></tr>
+<tr><td data-label="Expression"><strong>underlying reasons</strong></td><td data-label="Definition">The less obvious causes of something.</td><td data-label="Example"><em>We need to understand the underlying reasons for the dispute.</em><br/><a href="https://doi.org/10.1017/S0272263126102034">Van Gorp et al., Discussion, RQ1</a></td></tr>
+<tr><td data-label="Expression"><strong>in light of</strong></td><td data-label="Definition">Taking a fact or new information into account.</td><td data-label="Example"><em>We revised the proposal in light of recent developments.</em><br/><a href="https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/ASCD_UBD_whitepaper.pdf#page=13">McTighe &amp; Wiggins, Appendix A, Stage 2</a></td></tr>
+<tr><td data-label="Expression"><strong>haphazard</strong></td><td data-label="Definition">Not organised or carefully planned.</td><td data-label="Example"><em>The records had been kept in a rather haphazard way.</em><br/><a href="https://www.ascd.org/el/articles/the-fundamentals-of-backward-planning">McTighe, The Fundamentals of Backward Planning, opening paragraph</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="reading" class="article-section">
+<h2>Glossary</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Backward design</strong></td><td data-label="Definition">Planning from the desired learning and evidence back to activities.</td></tr>
+<tr><td data-label="Term"><strong>Alignment</strong></td><td data-label="Definition">A close match between aims, teaching and how learning is measured.</td></tr>
+<tr><td data-label="Term"><strong>Independent retrieval</strong></td><td data-label="Definition">Remembering a form without being shown it.</td></tr>
+<tr><td data-label="Term"><strong>Task completion</strong></td><td data-label="Definition">Achieving the intended communicative result.</td></tr>
+<tr><td data-label="Term"><strong>Quasi-experimental study</strong></td><td data-label="Definition">A study comparing interventions without fully randomising individual participants.</td></tr>
+</tbody></table></div>
+<h2>Further reading</h2>
+<p class="source">McTighe &amp; Wiggins (2014), <a href="https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/ASCD_UBD_whitepaper.pdf#page=3">The Three Stages of Backward Design, printed pp. 2–5</a> (ASCD).<br/>Van Gorp et al. (2026), <a href="https://doi.org/10.1017/S0272263126102034">official open-access article, DOI 10.1017/S0272263126102034</a>.</p>
+<h3>Where to read more closely</h3>
+<ol>
+<li>ASCD, <a href="https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/ASCD_UBD_whitepaper.pdf#page=5">Stage 2, printed p. 4</a>: the distinction between performance tasks and other evidence.</li>
+<li>Van Gorp et al., <a href="https://doi.org/10.1017/S0272263126102034">Method → Assessment instruments</a>: the two-minute pitch and four rating criteria; mark the difference between task-specific and general criteria.</li>
+<li>Same article, <a href="https://doi.org/10.1017/S0272263126102034">Results → QPT results, Table 1 and Figure 1</a>: compare change with uncertainty rather than relying on final means alone.</li>
+<li>Same article, <a href="https://doi.org/10.1017/S0272263126102034">Discussion → Limitations and future research directions</a>, third limitation: why more than one speaking task is needed for broader conclusions.</li>
+</ol>
+<h3>Questions for further exploration</h3>
+<p>How can a teacher tell whether an assessment demonstrates transferable capability rather than familiarity with its format? Compare the speaking task procedure and the third limitation in <a href="https://doi.org/10.1017/S0272263126102034">Van Gorp et al., Method and Discussion</a>.</p>
+<p>Which types of evidence would complement independent speaking if the aim also includes precise knowledge of form? Read <a href="https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/ASCD_UBD_whitepaper.pdf#page=5">ASCD, Stage 2</a> for the distinction between a performance and additional checks.</p>
+</section>
+</article><footer><span>Linguistics · Issue 22</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

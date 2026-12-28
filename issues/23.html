@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="Cognitive load in communicative language lessons."><title>When a speaking task becomes too demanding | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 23</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#problem">The speaking problem</a><a href="#mechanism">What competes for attention</a><a href="#research">Measuring demands</a><a href="#design">Plan the difficult transition</a><a href="#cycle">A three-lesson sequence</a><a href="#adjust">Observe before changing the task</a><a href="#english">Academic English</a><a href="#reading">Glossary and further reading</a></div></details></nav><article><section id="problem" class="article-section">
+<h1>When a speaking task becomes too demanding</h1>
+<p class="deck">Cognitive load · Keeping the intellectual challenge while making room for language</p>
+<p>A learner can use <em>the benefits outweigh the drawbacks</em> correctly in a controlled activity. Ten minutes later, in a discussion with several competing proposals, the same learner says <em>there are good and bad things</em>. The expression has not necessarily been forgotten. The conditions under which it must be retrieved have changed.</p>
+<p>There is a subtle problem here. If the discussion is made easier by removing the competing proposals, students may use the target expression more often, but they have less reason to weigh advantages against disadvantages. If the teacher supplies the expression on the board, the discussion becomes easier without testing independent access to it.</p>
+<p>The aim, then, is not simply to make speaking easier. It is to preserve the kind of thinking that makes a word worth using, while reducing other demands that interfere with finding it. A useful lesson may be intellectually challenging and procedurally simple at the same time.</p>
+<h3>Three demands in one moment</h3>
+<div class="table-wrap"><table><thead><tr><th>Demand</th><th>What the learner must do</th><th>Possible support</th></tr></thead><tbody>
+<tr><td data-label="Demand">Conceptual</td><td data-label="What the learner must do">Compare information and decide what matters.</td><td data-label="Possible support">Keep the relevant facts visible.</td></tr>
+<tr><td data-label="Demand">Linguistic</td><td data-label="What the learner must do">Retrieve a suitable expression and fit it into speech.</td><td data-label="Possible support">Practise retrieval before discussion; later remove word prompts.</td></tr>
+<tr><td data-label="Demand">Procedural</td><td data-label="What the learner must do">Follow instructions, locate materials, manage turns.</td><td data-label="Possible support">Use one familiar format and clear instructions.</td></tr>
+</tbody></table></div>
+<p class="cap">A practical analysis of the illustrative speaking problem, not three experimentally isolated types of cognitive load. Which demands count as necessary depends on the learning goal.</p>
+</section>
+<section id="mechanism" class="article-section">
+<h2>What competes for attention</h2>
+<p>During speech, choosing an idea, retrieving a word, assembling a sentence and attending to an interlocutor can <strong>place competing demands on</strong> attention. The limited system that keeps information available for current processing is called working memory. When several unfamiliar elements have to be considered together, it is harder to manage them all at once.</p>
+<p>Cognitive load theory distinguishes between the demands inherent in learning the material and additional demands created by the way it is presented. This distinction is relative: the same grammatical construction may demand considerable attention from one learner and very little from another. Its difficulty can <strong>depend on prior knowledge</strong>. A familiar lexical sequence can function as a single unit rather than a collection of separately assembled elements. This is one reason why a new word count alone tells us little about the difficulty of a lesson.</p>
+<p>Sweller and colleagues' 2019 review explains that the resources devoted to learning the necessary material are valuable; the goal is not to minimise all mental effort. Guidance which helps a novice may become redundant for a more knowledgeable learner. The authors call this the expertise reversal effect. <a href="https://doi.org/10.1007/s10648-019-09465-5">Sweller et al. (2019), Categories of Cognitive Load and Expertise Reversal Effect.</a></p>
+<h3>Does greater difficulty always harm speech?</h3>
+<p>Not necessarily. In research on second-language tasks, one approach associated with Peter Skehan emphasises limits on attention and possible trade-offs between fluency, accuracy and complexity. Another, associated with Peter Robinson, proposes that some reasoning demands can direct attention towards language relevant to the task, whereas other demands may simply stretch resources. The accounts make different predictions about particular kinds of task difficulty; neither implies that every challenging discussion is ineffective. <a href="https://discovery.ucl.ac.uk/id/eprint/10091660/1/Revesz_Measuring%20cognitive%20task%20demands_Revesz_Michel_Gilabert_FINAL.pdf#page=4">Révész et al. (2016), Literature review, pp. 4–6 (accepted manuscript).</a></p>
+<p>These distinctions matter for teaching. Comparing genuine alternatives may encourage precise language; trying to remember where the instructions were displayed probably will not. A task should be simplified selectively, with its purpose intact.</p>
+</section>
+<section id="research" class="article-section">
+<h2>Measuring demands without measuring vocabulary</h2>
+<p>Révész, Michel and Gilabert (2016) studied 96 speakers, half first-language English speakers and half learners of English, and collected judgements from 61 teachers. One group spoke while responding to changes in screen colour; another spoke without the additional task and rated their own effort and difficulty. Each of three speaking tasks had simpler and more complex versions.</p>
+<div class="table-wrap"><table><thead><tr><th>Speaking task</th><th>Colour task alone</th><th>Simple version</th><th>Complex version</th></tr></thead><tbody>
+<tr><td data-label="Speaking task">Narrative (N = 46)</td><td data-label="Colour task alone">92%</td><td data-label="Simple version">88%</td><td data-label="Complex version">86%</td></tr>
+<tr><td data-label="Speaking task">Map (N = 46)</td><td data-label="Colour task alone">93%</td><td data-label="Simple version">84%</td><td data-label="Complex version">81%</td></tr>
+<tr><td data-label="Speaking task">Decision-making (N = 44)</td><td data-label="Colour task alone">92%</td><td data-label="Simple version">86%</td><td data-label="Complex version">82%</td></tr>
+</tbody></table></div>
+<p class="cap">Mean accuracy on the secondary colour-response task, combining the two language backgrounds. Rounded values from Table 1, p. 42 of the <a href="https://discovery.ucl.ac.uk/id/eprint/10091660/1/Revesz_Measuring%20cognitive%20task%20demands_Revesz_Michel_Gilabert_FINAL.pdf#page=42">accepted manuscript</a>. These figures do not represent English-language accuracy.</p>
+<p>Colour-response accuracy was significantly lower in the more complex version of all three tasks. Reaction times did not reliably distinguish the two versions. Participants reported greater mental effort for all three complex versions, although perceived difficulty did not consistently follow the same pattern.</p>
+<p>Different measures can <strong>provide converging evidence</strong> for greater task demands without being interchangeable. The study does not demonstrate which words were harder to retrieve, whether the discussion produced better learning, or how much of a person's mental capacity was available. The additional colour task could itself affect performance.</p>
+<p class="source"><a href="https://doi.org/10.1017/S0272263115000339">Révész, Michel &amp; Gilabert (2016). Studies in Second Language Acquisition, 38(4), 703–737.</a> <a href="https://discovery.ucl.ac.uk/id/eprint/10091660/1/Revesz_Measuring%20cognitive%20task%20demands_Revesz_Michel_Gilabert_FINAL.pdf#page=23">Open author manuscript, Results, pp. 23–27.</a></p>
+</section>
+<section id="design" class="article-section">
+<h2>Plan the difficult transition</h2>
+<p>In issue 22, backward design started with an observable communicative outcome. Cognitive load gives us a way to decide whether the route to that outcome is reasonable. A teacher need not redesign the entire lesson: the most informative point is often the first speaking activity without lexical support.</p>
+<h3>A five-minute preparation audit</h3>
+<p>Take the coursebook's existing discussion task and its associated vocabulary. Select three or four new expressions that could improve the intended exchange. Keep the substantive question and the information students need to answer it. Identify anything else that must be learned or remembered at the same time: a new interaction pattern, unfamiliar information, several instructions or a different grammar focus.</p>
+<p>Change only the most dispensable demand. If the task involves several pieces of information, leave a concise content display visible. If instructions have multiple steps, put them in the order of use. If lexical selection is new, use a brief supported contrast followed by retrieval before combining the language with difficult reasoning.</p>
+<div class="table-wrap"><table><thead><tr><th>During a 90-minute lesson</th><th>Allow roughly</th><th>What to preserve or remove</th></tr></thead><tbody>
+<tr><td data-label="During a 90-minute lesson">Recall previous language</td><td data-label="Allow roughly">5–7 min</td><td data-label="What to preserve or remove">Familiar topics; no fresh procedure.</td></tr>
+<tr><td data-label="During a 90-minute lesson">Work with new expressions</td><td data-label="Allow roughly">10–15 min within the input and language-focus stages</td><td data-label="What to preserve or remove">The meanings and distinctions; keep models available initially.</td></tr>
+<tr><td data-label="During a 90-minute lesson">Prepare to discuss</td><td data-label="Allow roughly">1–2 min</td><td data-label="What to preserve or remove">Keep facts visible; allow idea notes, not a full script.</td></tr>
+<tr><td data-label="During a 90-minute lesson">Discuss and observe</td><td data-label="Allow roughly">5–8 min, then adjust</td><td data-label="What to preserve or remove">Hide the target list when checking independent retrieval; retain content and necessary rules.</td></tr>
+</tbody></table></div>
+<p class="cap">Flexible planning estimates for the vocabulary-to-speaking transition, not a complete timetable or experimentally established durations. The rest of the lesson can follow the existing coursebook.</p>
+</section>
+<section id="cycle" class="article-section">
+<h2>Change one source of difficulty at a time</h2>
+<p>Imagine that a class has already practised the meanings of several closely related expressions. They are now expected to use them while thinking about a more complicated issue. Increasing the linguistic load, removing all visual support and introducing a demanding discussion simultaneously makes it difficult to interpret what happens.</p>
+<p>A small sequence across three meetings separates these changes. The same principle can be used with an existing coursebook reading, vocabulary section and speaking tasks, rather than requiring three new cases.</p>
+<div class="table-wrap"><table><thead><tr><th>Meeting</th><th>Increase the demand here</th><th>Keep this relatively stable</th></tr></thead><tbody>
+<tr><td data-label="Meeting">1 — establish access</td><td data-label="Increase the demand here">Target expressions are relatively new. Move from visible form to meaning cues and brief independent retrieval.</td><td data-label="Keep this relatively stable">Familiar topic and interaction pattern. Keep reasoning manageable.</td></tr>
+<tr><td data-label="Meeting">2 — combine</td><td data-label="Increase the demand here">Revisit the expressions during a discussion with more information to compare.</td><td data-label="Keep this relatively stable">Keep the interaction format familiar; retain a factual display. Do not simultaneously add numerous unfamiliar expressions.</td></tr>
+<tr><td data-label="Meeting">3 — test transfer</td><td data-label="Increase the demand here">Choose a related but distinct coursebook context in which the old expressions are useful.</td><td data-label="Keep this relatively stable">Similar reasoning demands; no target-word list. Keep necessary content visible.</td></tr>
+</tbody></table></div>
+<p class="cap">A teaching proposal informed by earlier issues on fading, retrieval and contextual variability; not a tested instructional protocol.</p>
+<p>In the interval, homework from an existing article or video can provide another meaningful encounter with a small subset of the expressions. Ask for the meanings to be recalled before consulting the notes. Next class, revisit two or three items briefly in an appropriate context before introducing a new set. Refine the number according to what learners actually retrieve, not a fixed progression.</p>
+<p>The eventual goal is to cope with several demands together, as ordinary conversation requires. Isolating a demand temporarily is a route towards that goal, not a reason to postpone challenging communication indefinitely.</p>
+</section>
+<section id="adjust" class="article-section">
+<h2>Observe before making the task easier</h2>
+<p>Observe two or three pairs during the first unsupported speaking round. A correct paraphrase is not necessarily a failure: perhaps it expresses the intended meaning more naturally than the target. An absent expression is informative only if there was a plausible reason and opportunity to use it.</p>
+<div class="table-wrap"><table><thead><tr><th>What happens</th><th>What to try</th></tr></thead><tbody>
+<tr><td data-label="What happens">Ideas are clear, but speakers hesitate at relevant words.</td><td data-label="What to try">Offer a brief meaning cue or retrieval pause. Test again later without the cue.</td></tr>
+<tr><td data-label="What happens">Speakers lose track of facts or instructions.</td><td data-label="What to try">Make the facts visible or clarify the procedure without displaying the target language.</td></tr>
+<tr><td data-label="What happens">Speakers can retrieve the language in a simpler exchange but not in the more demanding one.</td><td data-label="What to try">Try one round with slightly more content-planning time or fewer simultaneous constraints.</td></tr>
+<tr><td data-label="What happens">Words are used appropriately without prompts.</td><td data-label="What to try">Increase one meaningful demand next time; do not renew lexical support automatically.</td></tr>
+</tbody></table></div>
+<p class="cap">A diagnostic starting point, not a means of identifying cognitive load precisely from observable behaviour.</p>
+<p>At the end, a brief anonymous distinction between how effortful the discussion felt and how difficult the language was may help locate a problem. These impressions are informal feedback, not validated measures. They may help <strong>account for</strong> variation across groups alongside observations of actual language.</p>
+<p>To <strong>rule out alternative explanations</strong>, keep other conditions similar when changing one: if vocabulary is suddenly recalled when the list is visible, the result tells us something different from improved recall after the instructions are simplified. Recheck on another occasion, because familiarity with the task itself may explain improvement.</p>
+<p>For the next lesson, note which expressions were independently available and which still needed cues, at group level. Carry the latter forward for retrieval. The decision to remove support rests on evidence of access, not simply on the fact that the vocabulary page has been completed.</p>
+</section>
+<section id="english" class="article-section">
+<h2>Academic English</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>place competing demands on</strong></td><td data-label="Definition">Require the same limited resource for different purposes.</td><td data-label="Example"><em>Reading the notes and following the speaker place competing demands on attention.</em></td></tr>
+<tr><td data-label="Expression"><strong>depend on prior knowledge</strong></td><td data-label="Definition">Vary according to what someone already knows.</td><td data-label="Example"><em>The value of additional explanation may depend on prior knowledge.</em></td></tr>
+<tr><td data-label="Expression"><strong>provide converging evidence</strong></td><td data-label="Definition">Offer different findings that support the same conclusion.</td><td data-label="Example"><em>Interviews and observations provide converging evidence for the interpretation.</em></td></tr>
+<tr><td data-label="Expression"><strong>account for</strong></td><td data-label="Definition">Help explain a result or difference.</td><td data-label="Example"><em>Task familiarity may account for the faster responses.</em></td></tr>
+<tr><td data-label="Expression"><strong>rule out alternative explanations</strong></td><td data-label="Definition">Show why other possible causes cannot explain a finding.</td><td data-label="Example"><em>A comparison group can help rule out alternative explanations.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>lend itself well to</strong></td><td data-label="Definition">Be particularly suitable for a purpose.</td><td data-label="Example"><em>The short text lends itself well to close analysis.</em><br/><a href="https://discovery.ucl.ac.uk/id/eprint/10091660/1/Revesz_Measuring%20cognitive%20task%20demands_Revesz_Michel_Gilabert_FINAL.pdf#page=35">Révész et al., Conclusion, p. 35</a></td></tr>
+<tr><td data-label="Expression"><strong>a viable way to</strong></td><td data-label="Definition">A method that could realistically work.</td><td data-label="Example"><em>Peer feedback may be a viable way to reduce marking time.</em><br/><a href="https://discovery.ucl.ac.uk/id/eprint/10091660/1/Revesz_Measuring%20cognitive%20task%20demands_Revesz_Michel_Gilabert_FINAL.pdf#page=10">Révész et al., Literature review, p. 10</a></td></tr>
+<tr><td data-label="Expression"><strong>in its own right</strong></td><td data-label="Definition">Important or valid independently of something else.</td><td data-label="Example"><em>Spoken fluency is worth investigating in its own right.</em><br/><a href="https://doi.org/10.1007/s10648-019-09465-5">Sweller et al., Categories of Cognitive Load</a></td></tr>
+<tr><td data-label="Expression"><strong>counterproductive</strong></td><td data-label="Definition">Having the opposite effect to the one intended.</td><td data-label="Example"><em>Giving further instructions at that point might be counterproductive.</em><br/><a href="https://doi.org/10.1007/s10648-019-09465-5">Sweller et al., Expertise Reversal Effect</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="reading" class="article-section">
+<h2>Glossary</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Cognitive load</strong></td><td data-label="Definition">The demands that a task places on mental resources.</td></tr>
+<tr><td data-label="Term"><strong>Working memory</strong></td><td data-label="Definition">The limited mental system that holds and processes information needed at the moment.</td></tr>
+<tr><td data-label="Term"><strong>Extraneous load</strong></td><td data-label="Definition">Extra demand caused by how information or activities are presented, rather than by what needs to be learned.</td></tr>
+<tr><td data-label="Term"><strong>Expertise reversal effect</strong></td><td data-label="Definition">Guidance that helps beginners may stop helping, or may hinder, more experienced learners.</td></tr>
+<tr><td data-label="Term"><strong>Dual-task methodology</strong></td><td data-label="Definition">A method in which people perform two tasks at once to study their demands.</td></tr>
+</tbody></table></div>
+<h3>Reading the original research</h3>
+<p class="guide"><strong>Sweller, van Merriënboer &amp; Paas (2019).</strong> <em>Cognitive Architecture and Instructional Design: 20 Years Later.</em> Educational Psychology Review 31, 261–292. <a href="https://doi.org/10.1007/s10648-019-09465-5">Open full text / DOI.</a> In Categories of Cognitive Load, mark the explanation of why difficulty changes with expertise; in Expertise Reversal Effect, note why additional guidance may cease to help.</p>
+<p class="guide"><strong>Révész, Michel &amp; Gilabert (2016).</strong> <em>Measuring Cognitive Task Demands Using Dual-Task Methodology, Subjective Self-Ratings, and Expert Judgments: A Validation Study.</em> SSLA 38(4), 703–737. <a href="https://doi.org/10.1017/S0272263115000339">Publisher / DOI</a>; <a href="https://discovery.ucl.ac.uk/id/eprint/10091660/1/Revesz_Measuring%20cognitive%20task%20demands_Revesz_Michel_Gilabert_FINAL.pdf#page=23">open author manuscript.</a> Mark Results, pp. 23–24 and Table 1 (p. 42): accuracy and reaction time produced different findings. In Conclusion, pp. 34–35, note the limitations of dual-task measures.</p>
+<h3>Further questions</h3>
+<ol>
+<li>Why can additional examples be helpful at first but obstruct learning later? Read the <a href="https://doi.org/10.1007/s10648-019-09465-5">Expertise Reversal Effect section</a> of Sweller et al. and consider how previous knowledge changes the function of support.</li>
+<li>When might high mental effort be desirable rather than a symptom of overload? Read <a href="https://discovery.ucl.ac.uk/id/eprint/10091660/1/Revesz_Measuring%20cognitive%20task%20demands_Revesz_Michel_Gilabert_FINAL.pdf#page=4">Révész et al., Literature review, pp. 4–6</a>; compare predictions about attention and different kinds of task complexity.</li>
+</ol>
+</section>
+</article><footer><span>Linguistics · Issue 23</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

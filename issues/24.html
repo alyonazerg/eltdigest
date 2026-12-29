@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="Task sequencing: connecting each stage of the language lesson."><title>Before or after the first speaking task? | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+.compare th{background:var(--peach);width:50%}
+.timeline th:first-child{width:15%}
+.timeline th:nth-child(2){width:32%}
+@media(max-width:600px){
+ .table-wrap.compare td:first-child::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+ .table-wrap.compare td:first-child{font-weight:400;color:var(--ink)}
+}
+
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 24</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#problem">Two possible starting points</a><a href="#research">The timing experiment</a><a href="#connections">What passes from one stage to the next</a><a href="#routes">Choosing the route</a><a href="#plan">A 90-minute lesson</a><a href="#diagnose">Evidence for the next lesson</a><a href="#english">Academic English</a><a href="#reading">Glossary and further reading</a></div></details></nav><article><section id="problem" class="article-section">
+<h1>Before or after the first speaking task?</h1>
+<p class="deck">Task sequencing · The information that one stage of a lesson gives to the next</p>
+<p>Two teachers use the same material: a short text, its vocabulary section and a discussion. The first teaches the useful expressions before the discussion. The second lets students discuss briefly, listens to the language they cannot quite find, and then teaches a smaller selection of expressions. Both classes finish with further speaking. The materials are almost identical, but the learners encounter the language under different conditions.</p>
+<p>Consider a learner who describes an argument as <em>not very strong</em>. The expression <em>unconvincing</em> might sharpen this judgement; <em>unsubstantiated</em> would add a more specific criticism: that the claim is not adequately supported by evidence. If students already understand the arguments being assessed, an initial discussion may reveal why this distinction matters. If they cannot access the basic content, the same discussion may produce little more than silence or vague opinions. (These are illustrative language examples, not corpus extracts.)</p>
+<p>Which teacher is right? A useful answer must <strong>draw a distinction between</strong> two goals: helping students perform well now and improving what they will be able to do later. Presenting the expressions first may improve today's language without telling us what students would have retrieved on their own. Starting with an attempt may reveal precisely this, but it does not guarantee learning.</p>
+<h3>Different questions at different points</h3>
+<div class="table-wrap compare"><table><thead><tr><th>Before language focus</th><th>After language focus</th></tr></thead><tbody>
+<tr><td data-label="Before language focus">Can learners express the intended distinction with the language they already have?</td><td data-label="After language focus">Can they make an appropriate lexical choice with the new information?</td></tr>
+<tr><td data-label="Before language focus">Where does a missing expression actually matter?</td><td data-label="After language focus">Can they find that expression without seeing its form?</td></tr>
+<tr><td data-label="Before language focus">Which support is essential for a meaningful exchange?</td><td data-label="After language focus">Does the support remain necessary in a new exchange?</td></tr>
+</tbody></table></div>
+<p class="cap">Two useful kinds of classroom evidence. The first attempt is optional: it is informative only when the learners can already engage with the content.</p>
+</section>
+<section id="research" class="article-section">
+<h2>An experiment in timing</h2>
+<p>In task-based language teaching, communication is organised around accomplishing a meaningful goal. Language can be explained before, during or after the activity. Does the position of that explanation affect learning?</p>
+<p>Gabriel Michaud and Ahlem Ammar (2023) compared eight existing university French classes (165 B1–B2 learners). Across two tasks, students received instruction on the subjunctive before, during or after task completion; another condition received no such instruction. The explanation was consistent across the instructed groups. Tests measured grammatical judgements and corrected sentence repetition after attending to meaning, immediately and two weeks later.</p>
+<div class="table-wrap"><table><thead><tr><th>Instruction timing</th><th>Mean target-form occurrences during tasks</th><th>Learning tests</th></tr></thead><tbody>
+<tr><td data-label="Instruction timing">Before</td><td data-label="Mean target-form occurrences during tasks">5.00</td><td data-label="Learning tests">Above control</td></tr>
+<tr><td data-label="Instruction timing">During</td><td data-label="Mean target-form occurrences during tasks">3.50</td><td data-label="Learning tests">Above control</td></tr>
+<tr><td data-label="Instruction timing">After</td><td data-label="Mean target-form occurrences during tasks">1.91</td><td data-label="Learning tests">Above control</td></tr>
+</tbody></table></div>
+<p class="cap">Source: <a href="https://doi.org/10.1017/S0272263122000316">Michaud &amp; Ammar, Results: Timing conditions, Figures 1–2 and Tables 4–5.</a> Counts are descriptive, not percentage scores or evidence of significantly different learning gains.</p>
+<p>All three instructed conditions surpassed the control on both tests at both points. None differed significantly from another. Earlier instruction corresponded to more classroom occurrences, but not demonstrably better learning outcomes.</p>
+<p>To isolate timing, the researchers aimed to <strong>hold other factors constant</strong>. Yet the later instruction in one task could prepare students for the next. Moreover, it is debated whether sentence repetition measures implicit knowledge or knowledge of a rule that has become readily accessible. Neither is identical to spontaneous conversation, and the study concerns grammar, not English vocabulary. A null result does not prove that the timings are equivalent in every situation.</p>
+<p class="source"><a href="https://doi.org/10.1017/S0272263122000316">Michaud &amp; Ammar (2023). Explicit Instruction within a Task: Before, During, or After? Studies in Second Language Acquisition 45(2), 442–460. Open access.</a></p>
+</section>
+<section id="connections" class="article-section">
+<h2>What passes from one stage to the next</h2>
+<p>Instead of attaching a rigid order to every lesson, look at what each stage produces. A lead-in can activate knowledge, a text can supply information, a short conversation can reveal a problem with expression, and a vocabulary focus can offer a solution. What matters for sequencing is the relationship between these products. The content of the previous stage should <strong>serve as a basis for</strong> the next activity.</p>
+<p>Imagine learners read a text containing several opposing positions. If the comprehension stage ends with answers that are checked and then forgotten, little of it may reach the discussion. But the same reading can leave learners with evidence, distinctions and unresolved questions that they need to consult later. There is no need to change the reading questions entirely: retain the useful information they produce.</p>
+<h3>Trace the handover</h3>
+<div class="table-wrap"><table><thead><tr><th>Existing material</th><th>What should remain available afterwards?</th><th>What it enables</th></tr></thead><tbody>
+<tr><td data-label="Existing material">Lead-in / retrieval</td><td data-label="What should remain available afterwards?">Relevant prior ideas and a few older expressions</td><td data-label="What it enables">Interpret the input and recall previous language</td></tr>
+<tr><td data-label="Existing material">Text or video</td><td data-label="What should remain available afterwards?">Key information and evidence for the same issue</td><td data-label="What it enables">Take a reasoned position</td></tr>
+<tr><td data-label="Existing material">Lexical focus</td><td data-label="What should remain available afterwards?">Meaning distinctions, common patterns and retrievable forms</td><td data-label="What it enables">Express that position more precisely</td></tr>
+<tr><td data-label="Existing material">Main speaking</td><td data-label="What should remain available afterwards?">A decision, comparison or explanation and observations of language use</td><td data-label="What it enables">Evaluate the result and plan a further encounter</td></tr>
+</tbody></table></div>
+<p class="cap">A planning model for a lesson using existing materials. The middle stages may be rearranged: the necessary information must be available before it is needed.</p>
+<p>This is not the same as arranging everything from easy to difficult. Jackson's overview (2022, section 2.2) reports studies in which increasing task complexity did not yield better performance than a random task order. Other criteria, including learners' needs and the natural order of real-world activities, are also worth considering. <a href="https://doi.org/10.1017/9781009067973">Jackson, Task-Based Language Teaching, section 2.2.</a> A coherent lesson has a reason for its order, not merely a rise in difficulty.</p>
+</section>
+<section id="routes" class="article-section">
+<h2>Choosing between two routes</h2>
+<p>Issue 22 started with the intended outcome; issue 23 separated the difficulty of the ideas from the difficulty of the language and procedure. Together, they suggest a straightforward test before choosing the order: can students already have a meaningful conversation about this material, even if they lack the precise expressions that the lesson will develop?</p>
+<div class="table-wrap compare"><table><thead><tr><th>Prepare language first</th><th>Attempt first, then focus</th></tr></thead><tbody>
+<tr><td data-label="Prepare language first">Students are unfamiliar with the language needed to participate, or misunderstanding would prevent progress.</td><td data-label="Attempt first, then focus">Students can discuss the content using known language, but there is scope for more precise expression.</td></tr>
+<tr><td data-label="Prepare language first">Input → focused language preparation → speaking → return to language if needed</td><td data-label="Attempt first, then focus">Input → short initial attempt → selective language focus → further speaking</td></tr>
+<tr><td data-label="Prepare language first">Check readiness: can students retrieve an expression when given only its meaning, not its form?</td><td data-label="Attempt first, then focus">Check the gap: did vague wording, a pause or misunderstanding affect the exchange?</td></tr>
+</tbody></table></div>
+<p class="cap">Two plausible designs, not fixed methods or claims that one route is empirically superior.</p>
+<p>Both routes can help learners <strong>make use of prior knowledge</strong>. Skill acquisition theory predicts that an explanation and subsequent practice can help turn knowledge about language into knowledge of how to use it. A different rationale, preparatory attention, suggests that an initial attempt can make learners more sensitive to relevant input. A learner who has already struggled to criticise an unsupported claim might attend more closely to <em>unsubstantiated</em> than one encountering the expression in isolation. These explanations are not mutually exclusive and the experiment did not establish which mechanism operated. <a href="https://doi.org/10.1017/S0272263122000316">Michaud &amp; Ammar, Theoretical perspectives about the timing of explicit instruction.</a></p>
+<p>One class may contain both kinds of learners. In that case, keep a small core of essential language available to everyone and postpone the more nuanced expressions until after a short attempt. The teacher need not pre-teach every useful word in the text, nor demand an unaided conversation from students who cannot yet sustain one.</p>
+<p>Most importantly, leave time for another exchange after the explanation. If the vocabulary is taught in the final five minutes, the teacher may never see whether students can use it in the conditions for which it was introduced. The next speaking lesson can provide that opportunity, but only if it is actually planned.</p>
+</section>
+<section id="plan" class="article-section">
+<h2>A 90-minute lesson with a movable middle</h2>
+<p>Use the existing unit rather than writing a new case. Before class, identify one discussion goal, underline the input information needed for it, and select three or four expressions worth productive practice. Put the key information on one slide or page. Reserve a short phase whose order can change according to what happens in the first part of the lesson.</p>
+<div class="table-wrap timeline"><table><thead><tr><th>Time</th><th>Stage</th><th>Handover to next stage</th></tr></thead><tbody>
+<tr><td data-label="Time">0–12</td><td data-label="Stage">Retrieval and lead-in</td><td data-label="Handover to next stage">Relevant ideas and old language</td></tr>
+<tr><td data-label="Time">12–28</td><td data-label="Stage">Existing text or video</td><td data-label="Handover to next stage">Facts, positions or opinions to compare</td></tr>
+<tr><td data-label="Time">28–48</td><td data-label="Stage">Movable block (see below)</td><td data-label="Handover to next stage">Usable language and initial observations</td></tr>
+<tr><td data-label="Time">48–63</td><td data-label="Stage">Main speaking task</td><td data-label="Handover to next stage">Reasoned outcome, not a word count</td></tr>
+<tr><td data-label="Time">63–72</td><td data-label="Stage">Compare outcomes</td><td data-label="Handover to next stage">Differences worth explaining or resolving</td></tr>
+<tr><td data-label="Time">72–82</td><td data-label="Stage">Independent use in a related context</td><td data-label="Handover to next stage">Evidence of access with the word list hidden</td></tr>
+<tr><td data-label="Time">82–90</td><td data-label="Stage">Feedback and next encounter</td><td data-label="Handover to next stage">Language to revisit and a brief follow-up plan</td></tr>
+</tbody></table></div>
+<h3>The movable 20-minute block</h3>
+<div class="table-wrap compare"><table><thead><tr><th>If basic language is missing</th><th>If meaningful speech is already possible</th></tr></thead><tbody>
+<tr><td data-label="If basic language is missing">8 min: clarify meanings and patterns<br/>6 min: retrieval and supported practice<br/>6 min: first short exchange</td><td data-label="If meaningful speech is already possible">6 min: initial exchange<br/>8 min: language focus on useful distinctions<br/>6 min: brief retrieval and renewed exchange</td></tr>
+</tbody></table></div>
+<p class="cap">Illustrative planning times and vocabulary quantities, not research-based prescriptions. Reserve time for independent production; shorten content feedback or narrow the target set if necessary.</p>
+<p>The same reading, lexical activity and discussion can be used in both routes. Adjust their order and the amount of support, not their topic. The first speaking attempt can be part of the coursebook discussion rather than an extra task.</p>
+</section>
+<section id="diagnose" class="article-section">
+<h2>Evidence that changes the plan</h2>
+<p>A successful sequence is not necessarily the one that looks smoothest. The teacher needs to <strong>establish whether</strong> students are ready for the next kind of processing. Correct answers in a matching activity show that learners recognise a meaning, but do not establish that they can recover the form when speaking. The next stage should investigate the new demand rather than assume it has been mastered.</p>
+<div class="table-wrap diagnostic"><table><thead><tr><th>Observation at a transition</th><th>Small adjustment</th></tr></thead><tbody>
+<tr><td data-label="Observation at a transition">Students know the meanings but rely on the visible list.</td><td data-label="Small adjustment">Cover the forms, keep the situation clear and allow a short retrieval phase before continuing.</td></tr>
+<tr><td data-label="Observation at a transition">Students cannot explain the positions in the input.</td><td data-label="Small adjustment">Return to the relevant passage or fact display. More vocabulary practice is not the first solution.</td></tr>
+<tr><td data-label="Observation at a transition">Initial speech is understandable but lacks useful distinctions.</td><td data-label="Small adjustment">Introduce the distinctions now and leave an immediate opportunity to use them.</td></tr>
+<tr><td data-label="Observation at a transition">Students use the expressions aptly with no explicit prompt.</td><td data-label="Small adjustment">Move to a related existing context with a changed content question. Retain the factual support if needed.</td></tr>
+</tbody></table></div>
+<p>At the end, sample a few pairs. Note at group level two kinds of language: forms used independently when an opportunity arose, and forms still requiring cues. Do not equate absence with ignorance: a natural alternative expression may be more appropriate, or the opportunity may not have occurred at all. Record uncertain cases as uncertain.</p>
+<p>For homework, select a short existing article or video on the same broad topic. Keep two or three previously taught expressions in circulation, and choose a source where their meanings are relevant even if the exact forms do not occur. Allow learners to recall and check the forms before returning to the content. Start the next lesson with a three-to-five-minute attempt to retrieve the expressions without the list; use the result to decide how much review is still necessary.</p>
+<p>In planning terms, the most valuable change is small: write down what the next stage needs from the previous one. If nothing is carried over, reconsider the order or the purpose of that activity.</p>
+</section>
+<section id="english" class="article-section">
+<h2>Academic English</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>draw a distinction between</strong></td><td data-label="Definition">Explain how two things differ.</td><td data-label="Example"><em>We need to draw a distinction between frequency and familiarity.</em></td></tr>
+<tr><td data-label="Expression"><strong>hold other factors constant</strong></td><td data-label="Definition">Keep other relevant conditions unchanged.</td><td data-label="Example"><em>The design attempts to hold other factors constant.</em></td></tr>
+<tr><td data-label="Expression"><strong>serve as a basis for</strong></td><td data-label="Definition">Provide a starting point or foundation for something.</td><td data-label="Example"><em>The interviews serve as a basis for the second study.</em></td></tr>
+<tr><td data-label="Expression"><strong>make use of prior knowledge</strong></td><td data-label="Definition">Apply what is already known.</td><td data-label="Example"><em>Readers make use of prior knowledge when interpreting a new text.</em></td></tr>
+<tr><td data-label="Expression"><strong>establish whether</strong></td><td data-label="Definition">Find out reliably if something is true.</td><td data-label="Example"><em>Further testing could establish whether the effect persists.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>lose sight of</strong></td><td data-label="Definition">Forget or stop paying attention to something important.</td><td data-label="Example"><em>We should not lose sight of the original purpose.</em><br/><a href="https://doi.org/10.1017/S0272263122000316">Michaud &amp; Ammar, Teaching with tasks: A three-phase approach</a></td></tr>
+<tr><td data-label="Expression"><strong>take advantage of</strong></td><td data-label="Definition">Make good use of an opportunity or resource.</td><td data-label="Example"><em>She took advantage of the quieter afternoon to finish the article.</em><br/><a href="https://doi.org/10.1017/S0272263122000316">Michaud &amp; Ammar, Discussion (opening)</a></td></tr>
+<tr><td data-label="Expression"><strong>dissuade someone from doing something</strong></td><td data-label="Definition">Persuade someone not to do something.</td><td data-label="Example"><em>The initial setback did not dissuade her from applying again.</em><br/><a href="https://doi.org/10.1017/S0272263122000316">Michaud &amp; Ammar, Pedagogical implications</a></td></tr>
+<tr><td data-label="Expression"><strong>pending further evidence</strong></td><td data-label="Definition">Until more information becomes available.</td><td data-label="Example"><em>Pending further evidence, the researchers will retain both explanations.</em><br/><a href="https://doi.org/10.1017/9781009067973">Jackson, section 2.2</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="reading" class="article-section">
+<h2>Glossary</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Task sequencing</strong></td><td data-label="Definition">Arranging activities in an order that supports their purpose and learning.</td></tr>
+<tr><td data-label="Term"><strong>Task-based language teaching</strong></td><td data-label="Definition">Teaching organised around meaningful goals that learners achieve by using language.</td></tr>
+<tr><td data-label="Term"><strong>Language focus</strong></td><td data-label="Definition">A phase in which learners pay attention to meanings, forms or patterns of language.</td></tr>
+<tr><td data-label="Term"><strong>Target form</strong></td><td data-label="Definition">A word, expression or grammatical form that instruction aims to develop.</td></tr>
+<tr><td data-label="Term"><strong>Null result</strong></td><td data-label="Definition">A result in which a statistical test does not provide sufficient evidence of a difference or effect.</td></tr>
+</tbody></table></div>
+<h3>Reading the original research</h3>
+<p class="guide"><strong>Michaud &amp; Ammar (2023).</strong> <em>Explicit Instruction within a Task: Before, During, or After?</em> <a href="https://doi.org/10.1017/S0272263122000316">Open text / DOI.</a> Highlight (1) Method, Treatment conditions: the point at which the same instruction occurred; (2) Results, Timing conditions, Tables 4–5: the distinction between comparisons with the control and between intervention groups; (3) Method, Treatment tasks: why having two tasks complicates the comparison of timings.</p>
+<p class="guide"><strong>Jackson (2022).</strong> <em>Task-Based Language Teaching.</em> Cambridge University Press. <a href="https://www.cambridge.org/core/elements/taskbased-language-teaching/395B3D3B0F7078DF325579CC8314E38B">Full text, sections 2.2 and 4.3</a>; <a href="https://doi.org/10.1017/9781009067973">DOI.</a> In section 2.2, compare natural real-world sequences with the proposal to order tasks by cognitive complexity.</p>
+<h3>Further questions</h3>
+<ol>
+<li>What would a test need to measure to show that language taught after the first attempt becomes available in spontaneous speech? Read <a href="https://doi.org/10.1017/S0272263122000316">Michaud &amp; Ammar, Method: Data collection tools, especially Elicited imitation test</a>. Examine the difference between responding to a supplied sentence and generating language independently.</li>
+<li>How might planning the content of a speaking task and planning its language produce different outcomes? Read <a href="https://doi.org/10.1017/9781009067973">Jackson, section 4.3 Preparation, especially Table 4</a>. Compare the studies of guided planning and attention to task models.</li>
+</ol>
+</section>
+</article><footer><span>Linguistics · Issue 24</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

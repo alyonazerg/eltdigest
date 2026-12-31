@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="Corrective feedback: deciding when and how to respond to errors."><title>Which errors are worth interrupting for? | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+.compare th{background:var(--peach);width:50%}
+.timeline th:first-child{width:15%}
+.timeline th:nth-child(2){width:32%}
+@media(max-width:600px){
+ .table-wrap.compare td:first-child::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+ .table-wrap.compare td:first-child{font-weight:400;color:var(--ink)}
+}
+
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 25</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#problem">Three responses to an error</a><a href="#research">What correction changes</a><a href="#study">When supplying the answer helps</a><a href="#priorities">Priorities for feedback</a><a href="#sequence">Feedback within a speaking lesson</a><a href="#diagnose">Evidence of learning</a><a href="#english">Academic English</a><a href="#reading">Glossary and further reading</a></div></details></nav><article><section class="article-section" id="problem">
+<h1>Which errors are worth interrupting for?</h1>
+<p class="deck">Corrective feedback · From a correction in conversation to a change in language knowledge</p>
+<p>A student makes a persuasive argument but says <em>we need to discuss about the consequences</em>. The teacher has three immediate possibilities: interrupt and explain the verb pattern, respond using <em>discuss the consequences</em>, or wait until the argument is complete. All three are reasonable. They do not, however, give the learner the same opportunity to learn.</p>
+<p>If the teacher supplies the corrected expression and the student repeats it, the exchange ends with accurate English. If the student finds the correction after a brief clue, the exchange also ends with accurate English. But only in the second case do we know that the learner retrieved the form without hearing it first. Neither response establishes that the learner will use the pattern accurately next week.</p>
+<p>It is useful to <strong>draw a distinction between</strong> repairing a particular utterance and changing the knowledge that produced it. The first is visible immediately. The second requires another opportunity to speak.</p>
+<h3>Three responses to the same problem</h3>
+<div class="table-wrap compare"><table><thead><tr><th>Teacher response</th><th>What the learner has to do</th></tr></thead><tbody>
+<tr><td data-label="Teacher response"><strong>Recast</strong><br/>Respond with <em>discuss the consequences</em> while continuing the conversation.</td><td data-label="What the learner has to do">Attend to the teacher’s reformulation; recognise that the pattern has changed.</td></tr>
+<tr><td data-label="Teacher response"><strong>Prompt</strong><br/>Draw attention to the unnecessary preposition without supplying the finished phrase.</td><td data-label="What the learner has to do">Search existing knowledge and produce a revised utterance.</td></tr>
+<tr><td data-label="Teacher response"><strong>Explicit correction</strong><br/>Explain that <em>discuss</em> takes a direct object in this construction.</td><td data-label="What the learner has to do">Understand what was wrong and the appropriate alternative.</td></tr>
+</tbody></table></div>
+<p class="cap">Illustrative analysis, not a classroom transcript. A recast supplies a model; a prompt invites the learner to repair the language; explicit correction identifies the problem and supplies the correction. See <a href="https://kazuyasaito.net/SSLA2010.pdf#page=4">Lyster &amp; Saito (2010), pp. 267–268</a>.</p>
+
+</section>
+<section class="article-section" id="research">
+<h2>Why a better immediate response may not mean better learning</h2>
+<p>A prompt is attractive when the relevant knowledge is already available: it makes the learner work at retrieval rather than simply receive the answer. A recast can be more informative when the correct pattern is not yet known. It helps the learner compare their production with a model while the intended meaning is still fresh. However, a learner might interpret that model as a conversational response rather than a correction.</p>
+<p>Do these differences matter beyond the present interaction? Lyster and Saito (2010) combined the results of 15 classroom studies involving 827 learners. They found positive effects of oral correction on later language performance. Prompts tended to produce larger estimates than recasts; the authors were careful about the small body of research and uncertainty in the comparisons. The relative effects of explicit correction were not clearly distinguishable from either type.</p>
+<p>The following figures are between-group comparisons from their analysis. They express standardised differences in performance, not percentages of students who learned something.</p>
+<div class="table-wrap"><table><thead><tr><th>Feedback type</th><th>Mean effect size (d)</th><th>95% confidence interval</th></tr></thead><tbody>
+<tr><td data-label="Feedback type">Recast</td><td data-label="Mean effect size (d)">0.53</td><td data-label="95% confidence interval">0.32–0.74</td></tr>
+<tr><td data-label="Feedback type">Prompt</td><td data-label="Mean effect size (d)">0.83</td><td data-label="95% confidence interval">0.56–1.10</td></tr>
+<tr><td data-label="Feedback type">Explicit correction</td><td data-label="Mean effect size (d)">0.84</td><td data-label="95% confidence interval">0.57–1.11</td></tr></tbody></table></div>
+<p class="cap">Source: <a href="https://kazuyasaito.net/SSLA2010.pdf#page=22">Lyster &amp; Saito (2010), Table 3, p. 286</a>. Larger estimates indicate larger differences in the direction of improvement. The ranges overlap here; the study also analysed changes within groups.</p>
+<p>A confidence interval helps us see how uncertain an estimate is. The figures therefore do not justify ranking every individual kind of correction in the same order. Feedback techniques vary, learners differ, and studies use different outcome tests. It is important to <strong>take account of</strong> that uncertainty when borrowing results for teaching.</p>
+<p>A more recent systematic review specifically concerned with lexical errors (Tan, Reynolds &amp; Ha, 2024) examined 31 studies. Recasts were the most frequently preferred technique, yet prompts were associated with the highest rates of lexical repair. Relatively few studies isolated individual lexical features. Repair and long-term vocabulary development should not be confused here, either.</p>
+<p class="source"><a href="https://doi.org/10.1017/S0272263109990520">Lyster &amp; Saito, Oral Feedback in Classroom SLA: A Meta-Analysis</a> (2010). <a href="https://doi.org/10.1515/applirev-2022-0053">Tan et al., Oral corrective feedback on lexical errors: a systematic review</a> (2024), publisher abstract.</p>
+</section>
+<section class="article-section" id="study">
+<h2>When supplying the answer can help more</h2>
+<p>Li and Iwashita (2021) investigated the contrast in 90 first-year university students in China. Participants were native Mandarin speakers aged 17–18. The two feedback groups attended three additional lessons; one was given reformulations and the other received clues intended to encourage self-correction. A third group took the tests but did not attend those lessons.</p>
+<p>The tests included picture-based questioning and storytelling. They measured accuracy before instruction, immediately afterwards and again three weeks after the first post-test. Here is a detail from their results: for irregular past-tense verbs, both feedback groups exceeded the control at the first post-test, while only the recast group still exceeded the control at the later test. This is not a universal advantage for recasts: for yes/no questions both techniques showed benefits, and the pattern was different again for regular past tense.</p>
+<div class="table-wrap"><table><thead><tr><th>Irregular past tense</th><th>Before</th><th>Immediate</th><th>Delayed</th></tr></thead><tbody>
+<tr><td data-label="Irregular past tense">Recast</td><td data-label="Before">46%</td><td data-label="Immediate">53%</td><td data-label="Delayed">60%</td></tr>
+<tr><td data-label="Irregular past tense">Prompt</td><td data-label="Before">47%</td><td data-label="Immediate">52%</td><td data-label="Delayed">50%</td></tr>
+<tr><td data-label="Irregular past tense">Control</td><td data-label="Before">41%</td><td data-label="Immediate">37%</td><td data-label="Delayed">41%</td></tr></tbody></table></div>
+<p class="cap">Mean proportions of accurate uses, expressed as percentages. <a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content#page=16">Li &amp; Iwashita (2021), Table 5, p. 224</a>. These are descriptive group means, not proof of a statistically significant difference between the two feedback groups.</p>
+<p>One possible explanation is that being told an appropriate form can reduce processing demands, especially if learners cannot reconstruct it themselves. The authors discuss this in relation to more demanding question structures. The experiment cannot <strong>rule out the possibility that</strong> the additional speaking practice contributed to the gains: the comparison class received no equivalent practice sessions.</p>
+<p>The result matters for advanced lexical teaching, but the extrapolation needs care. A learner with an incomplete knowledge of a new collocation might need the pattern supplied. A learner who has repeatedly retrieved the same pattern successfully may benefit from a brief attempt at self-correction. The grammar experiment does not establish a universal rule for either type of vocabulary.</p>
+<p class="source">Li &amp; Iwashita (2021), <a href="https://doi.org/10.1177/1362168819839727">The role of recasts and negotiated prompts in an FL learning context in China with non-English major university students</a>, Language Teaching Research, 25(2), 209–233. <a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content">University repository full text</a>.</p>
+</section>
+<section class="article-section" id="priorities">
+<h2>Choose a few problems before the discussion</h2>
+<p>A teacher cannot listen for every feature of language equally while also following a student's argument. Lexical feedback becomes more useful when the teacher identifies a small set of criteria in advance. This also reduces preparation time: use the existing vocabulary section and speaking questions rather than designing another activity.</p>
+<p>First, select three to five expressions from the current material, including some previously learned language. Identify which part of each unit is most likely to cause difficulty: its form, its meaning or its appropriate use. The problem might be a missing preposition, an inaccurate distinction between two senses, or a combination of words that does not work naturally in the context. Give priority to problems that affect what the listener understands, followed by recurring problems in the target language.</p>
+<h3>Different problems need different responses</h3>
+<div class="table-wrap"><table><thead><tr><th>What you hear</th><th>What to do</th></tr></thead><tbody>
+<tr><td data-label="What you hear">The word changes the speaker's intended message, or the listener cannot understand it.</td><td data-label="What to do">Clarify the intended meaning immediately; resolve the misunderstanding before correcting the form.</td></tr>
+<tr><td data-label="What you hear">A familiar target expression has a recurring form or pattern error.</td><td data-label="What to do">Offer a short, specific clue at a natural boundary in the turn. Allow a chance to retrieve it.</td></tr>
+<tr><td data-label="What you hear">The learner evidently lacks the expression or cannot repair it with a cue.</td><td data-label="What to do">Supply the whole useful pattern. Briefly explain the relevant difference if necessary.</td></tr>
+<tr><td data-label="What you hear">A valid alternative is used instead of the target expression.</td><td data-label="What to do">Accept the communication. Do not treat avoidance of a particular word as an error without further evidence.</td></tr>
+<tr><td data-label="What you hear">A minor unrelated error does not affect the exchange.</td><td data-label="What to do">Usually allow the student to finish. Record it only if it reveals a useful recurring problem.</td></tr>
+</tbody></table></div>
+<p class="cap">Proposed classroom decision guide, informed by the distinctions in the research, not a validated classification algorithm.</p>
+<p>Before class, make a small note of one anticipated meaning difficulty and one or two word patterns worth monitoring. This is enough to guide feedback. Other errors may still deserve attention, especially if they interfere with comprehension, but they do not have to become today's instructional content.</p>
+</section>
+<section class="article-section" id="sequence">
+<h2>Feedback within a speaking lesson</h2>
+<p>The previous issue examined what one stage must provide to the next. Feedback, too, should prepare learners for another exchange. A long list of errors presented at the end of class offers no immediate opportunity to observe how students use the corrected language.</p>
+<p>In a 90-minute class, reserve this short block between two uses of the existing discussion material.</p>
+<div class="table-wrap timeline"><table><thead><tr><th>Time</th><th>Phase</th><th>Teacher action</th></tr></thead><tbody>
+<tr><td data-label="Time">12–15 min</td><td data-label="Phase">First exchange</td><td data-label="Teacher action">Listen to meaning. Note exact failed patterns; intervene immediately only when needed or when a brief cue suits the goal.</td></tr>
+<tr><td data-label="Time">3–5 min</td><td data-label="Phase">Selective feedback</td><td data-label="Teacher action">Choose two to four recurring or consequential points. Anonymise examples from the actual discussion. Ask for repair or supply the model.</td></tr>
+<tr><td data-label="Time">2–3 min</td><td data-label="Phase">Retrieval check</td><td data-label="Teacher action">Hide the corrected wording. Let learners reconstruct the expression from its intended meaning or grammatical context.</td></tr>
+<tr><td data-label="Time">8–12 min</td><td data-label="Phase">Renewed exchange</td><td data-label="Teacher action">Use the next question or related problem already in the material. Remove linguistic prompts where students can retrieve the language.</td></tr>
+</tbody></table></div>
+<p class="cap">Flexible timing and number of points for a B2–C1 lesson, not experimentally established optimum values.</p>
+<p>Give the learner a moment to respond to the cue. If they cannot identify the problem, make the cue more specific or supply the model.</p>
+<p>When noting an error, preserve the intended message: a correct expression with a different meaning is not useful feedback. Intervene earlier during an accuracy phase, when accurate construction is itself the goal.</p>
+<p>Neither study above isolates the effect of feedback timing. This sequence is a classroom recommendation, not a finding that delayed feedback is superior.</p>
+</section>
+<section class="article-section" id="diagnose">
+<h2>Separate correction from evidence of learning</h2>
+<p>At the end of the lesson, the teacher may have heard the correct version many times. That is not quite enough. To <strong>establish whether</strong> the learner can now find it independently, note the conditions under which it was produced.</p>
+<div class="table-wrap"><table><thead><tr><th>Observed response</th><th>What it supports</th><th>Next decision</th></tr></thead><tbody>
+<tr><td data-label="Observed response">Repeats a model</td><td data-label="What it supports">Can reproduce the supplied language</td><td data-label="Next decision">Recheck with the model hidden.</td></tr>
+<tr><td data-label="Observed response">Repairs after a clue</td><td data-label="What it supports">Some knowledge is accessible with support</td><td data-label="Next decision">Reduce the cue at the next relevant opportunity.</td></tr>
+<tr><td data-label="Observed response">Uses the pattern independently in a new exchange</td><td data-label="What it supports">Evidence of access and accuracy in that context</td><td data-label="Next decision">Revisit it after an interval.</td></tr>
+<tr><td data-label="Observed response">No appropriate opportunity to use it</td><td data-label="What it supports">No evidence about independent access</td><td data-label="Next decision">Leave it unassessed, rather than mark it as unknown.</td></tr>
+</tbody></table></div>
+<p class="cap">A proposed observation scheme for distinguishing assisted performance from independent use. It is not a formal proficiency scale.</p>
+<p>Choose one or two points to revisit in the next lesson. Ask for the meaning or form to be recalled briefly and then see whether an existing speaking task provides a reason to use the expression. If the learner succeeds only when the phrase is visible, retain it as a retrieval priority. If the expression is naturally relevant but an equally appropriate alternative appears, record the alternative as successful communication; assess the specific target separately if necessary.</p>
+<p>For homework, the simplest approach is a brief recall-and-check of the corrected pattern followed by existing reading or listening on the subject. It is more useful to include a small number of recurring problems than transcribe every error made in a 90-minute class. Return to meaning and appropriate contexts, not just the missing word or particle.</p>
+<p>There is a further distinction between individual evidence and group evidence. One learner who reconstructs a collocation on behalf of the class tells us very little about the other learners’ ability to retrieve it. Sample different pairs over successive lessons. A single correct sentence should not be taken as evidence that the whole group has mastered it.</p>
+<p>Ultimately the purpose of correction is to help students <strong>make informed choices</strong> about how to express meaning. A correction that enables a student to resume a thought and later find the language independently is worth much more than an interrupted sentence made perfect on the teacher's behalf.</p>
+</section>
+<section class="article-section" id="english">
+<h2>Academic English</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>draw a distinction between</strong></td><td data-label="Definition">Explain how two things differ.</td><td data-label="Example"><em>We should draw a distinction between recognition and recall.</em></td></tr>
+<tr><td data-label="Expression"><strong>take account of</strong></td><td data-label="Definition">Consider something when making a judgement.</td><td data-label="Example"><em>The analysis takes account of prior knowledge.</em></td></tr>
+<tr><td data-label="Expression"><strong>rule out the possibility that</strong></td><td data-label="Definition">Show that a particular explanation cannot be true.</td><td data-label="Example"><em>The design cannot rule out the possibility that practice contributed to the improvement.</em></td></tr>
+<tr><td data-label="Expression"><strong>establish whether</strong></td><td data-label="Definition">Find out reliably if something is true.</td><td data-label="Example"><em>We need to establish whether the effect lasts.</em></td></tr>
+<tr><td data-label="Expression"><strong>make informed choices</strong></td><td data-label="Definition">Choose using relevant information.</td><td data-label="Example"><em>Students can make informed choices about register.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>tease apart</strong></td><td data-label="Definition">Separate related things to understand each.</td><td data-label="Example"><em>It is difficult to tease apart the effects of sleep and stress.</em><br/><a href="https://kazuyasaito.net/SSLA2010.pdf#page=26">Lyster &amp; Saito, Discussion, p. 290</a></td></tr>
+<tr><td data-label="Expression"><strong>cast further light on</strong></td><td data-label="Definition">Help explain something more clearly.</td><td data-label="Example"><em>The letters cast further light on their relationship.</em><br/><a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content#page=2">Li &amp; Iwashita, Introduction, p. 210</a></td></tr>
+<tr><td data-label="Expression"><strong>in conjunction</strong></td><td data-label="Definition">Working or happening together.</td><td data-label="Example"><em>The software works in conjunction with a mobile application.</em><br/><a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content#page=18">Li &amp; Iwashita, Discussion, p. 226</a></td></tr>
+<tr><td data-label="Expression"><strong>to our knowledge</strong></td><td data-label="Definition">As far as we know.</td><td data-label="Example"><em>To our knowledge, no similar trial has been conducted.</em><br/><a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content#page=2">Li &amp; Iwashita, Introduction, p. 210</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="article-section" id="reading">
+<h2>Glossary</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Corrective feedback</strong></td><td data-label="Definition">A response that helps someone notice or correct a language problem.</td></tr>
+<tr><td data-label="Term"><strong>Recast</strong></td><td data-label="Definition">A response that provides a corrected version of the learner's utterance.</td></tr>
+<tr><td data-label="Term"><strong>Prompt</strong></td><td data-label="Definition">A clue that invites the learner to find a correction without giving the answer.</td></tr>
+<tr><td data-label="Term"><strong>Repair</strong></td><td data-label="Definition">A change that resolves a problem in what someone has just said.</td></tr>
+<tr><td data-label="Term"><strong>Effect size</strong></td><td data-label="Definition">A number showing how large a difference or effect is.</td></tr>
+<tr><td data-label="Term"><strong>Confidence interval</strong></td><td data-label="Definition">A range calculated to show uncertainty about an estimate.</td></tr>
+</tbody></table></div>
+<h3>Reading the original research</h3>
+<p class="guide"><strong>Lyster &amp; Saito (2010).</strong> <a href="https://doi.org/10.1017/S0272263109990520">Official article and DOI</a>; <a href="https://kazuyasaito.net/SSLA2010.pdf">author-hosted full text</a>. Mark the input versus retrieval distinction in <a href="https://kazuyasaito.net/SSLA2010.pdf#page=4">CF Types, pp. 267–268</a>; the overlap of between-group intervals in <a href="https://kazuyasaito.net/SSLA2010.pdf#page=22">Table 3, p. 286</a>.</p>
+<p class="guide"><strong>Li &amp; Iwashita (2021).</strong> <a href="https://doi.org/10.1177/1362168819839727">Official article and DOI</a>; <a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content">repository text</a>. Highlight the differing delayed outcomes in <a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content#page=16">Table 5, p. 224</a>, and the lack of matched practice for the controls in <a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content#page=20">Conclusions, pp. 228–229</a>.</p>
+<h3>Further questions</h3>
+<ol>
+<li>Could an unobtrusive correction be missed precisely because it sounds like a natural reply? Read <a href="https://kazuyasaito.net/SSLA2010.pdf#page=4">Lyster &amp; Saito, CF Types, pp. 267–268</a>. Look for the contextual factors that make reformulation more or less obvious.</li>
+<li>How could a study distinguish the effect of feedback from the effect of simply speaking more? Read <a href="https://rune.une.edu.au/server/api/core/bitstreams/e7e08473-7398-4a2f-bfb8-cddf48c9a3f5/content#page=20">Li &amp; Iwashita, Conclusions, pp. 228–229</a>. Consider the missing comparison condition and how it might be designed.</li>
+</ol>
+</section>
+</article><footer><span>Linguistics · Issue 25</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

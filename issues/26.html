@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="Assessment for learning: use evidence about vocabulary to decide what to teach next."><title>What does a correct answer tell us? | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+.compare th{background:var(--peach);width:50%}
+.timeline th:first-child{width:15%}
+.timeline th:nth-child(2){width:32%}
+@media(max-width:600px){
+ .table-wrap.compare td:first-child::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+ .table-wrap.compare td:first-child{font-weight:400;color:var(--ink)}
+}
+
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 26</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#problem">Two identical scores</a><a href="#research">What an assessment needs to reveal</a><a href="#study">What vocabulary tests predict</a><a href="#priorities">Plan for two possible decisions</a><a href="#sequence">A six-minute check</a><a href="#diagnose">Recording evidence and revisiting</a><a href="#english">Academic English</a><a href="#reading">Glossary and further reading</a></div></details></nav><article><section class="article-section" id="problem">
+<h1>What does a correct answer tell us?</h1>
+<p class="deck">Assessment for learning · Finding out what to teach next</p>
+<p>Two groups achieve the same score on a vocabulary exercise: eight out of ten. Both can choose the right meanings when the answers are on screen. But when the book is closed, the first group can explain the meanings and retrieve the expressions; the second needs a word list to do so. The scores are identical. The next lesson should not be.</p>
+<p>Take <em>rule out</em>, a useful expression in discussion. Recognising that it means excluding something as a possibility is different from finding the expression when evaluating a proposal. A learner might independently retrieve <em>rule out</em> yet produce an inaccurate pattern, or use it when the evidence only makes something unlikely rather than impossible. These are different problems, calling for different kinds of practice.</p>
+<p>If the aim is spontaneous, appropriate use, a multiple-choice result cannot by itself tell us whether to remove a lexical list, work on a meaning distinction, or revisit a word pattern. We need to be careful when we <strong>draw an inference from</strong> a correct response: the answer tells us something about the learner's knowledge under particular conditions, not everything about the word.</p>
+<div class="table-wrap compare"><table><thead><tr><th>Evidence observed</th><th>Reasonable interpretation</th></tr></thead><tbody>
+<tr><td data-label="Evidence observed">Chooses the correct meaning with options visible</td><td data-label="Reasonable interpretation">Can identify the appropriate answer here. Recognition or elimination may have helped.</td></tr>
+<tr><td data-label="Evidence observed">Explains the meaning without answer options</td><td data-label="Reasonable interpretation">Can retrieve the sense from the word form; still not a test of retrieving the word for speech.</td></tr>
+<tr><td data-label="Evidence observed">Finds the expression from an intended meaning, without a word list</td><td data-label="Reasonable interpretation">Evidence of form recall in this context, even if a meaning cue was supplied.</td></tr>
+<tr><td data-label="Evidence observed">Chooses and uses an apt expression in a new discussion</td><td data-label="Reasonable interpretation">Evidence of independent language selection and appropriate use in that situation.</td></tr>
+</tbody></table></div>
+<p class="cap">An analytical comparison using an illustrative example, not learner data. The rows describe distinct observations, not a compulsory developmental ladder.</p>
+</section>
+<section class="article-section" id="research">
+<h2>A test becomes formative through its use</h2>
+<p>In a striking example in Dylan Wiliam's 2011 article, a class studying figurative language initially treated categories as mutually exclusive. When the teacher examined everyone's responses, she discovered the misconception and could address it: a comparison can be both a simile and an exaggeration. The problem was not simply that several answers were wrong; it was that the pattern of answers revealed what had to be clarified.</p>
+<p>This is the central idea of assessment for learning, or formative assessment. In Wiliam's account, evidence from learners' performance informs subsequent decisions by teachers, learners or peers. Evidence may change the original plan or show that the plan is already appropriate. Collecting scores alone does neither. A test designed for grading can also have a formative function if its results guide subsequent learning.</p>
+<p>Wiliam distinguishes evidence that merely shows a gap from evidence that can actually guide the next teaching step. A score of eight out of ten says nothing about whether the remaining errors are due to meaning confusion, missing collocations or difficulty finding the form under time pressure. A short check designed to separate these possibilities can <strong>provide a basis for</strong> a far more specific response.</p>
+<p>One methodological idea matters especially here: validity is about the support for the interpretation and use of assessment results. A beautifully reliable multiple-choice quiz may give consistent results, yet still be unsuitable for the claim that learners can choose and produce words independently in conversation. That claim requires a different observation. The format is not intrinsically good or bad; the inference has to match it.</p>
+<p>There is a second condition. Evidence must lead to an opportunity for improvement. The student who discovers a recurring difficulty with a preposition should be able to revisit that pattern, not simply be given a mark or a lengthy list of corrections. As in the previous issue, the next encounter supplies the occasion to find out what changed.</p>
+<p class="source">Dylan Wiliam (2011), <a href="https://doi.org/10.1016/j.stueduc.2011.03.001">What is assessment for learning?</a>, <em>Studies in Educational Evaluation</em>, 37(1), 3–14. <a href="https://www.sciencedirect.com/science/article/pii/S0191491X11000149">Sections 4–5</a>; <a href="https://discovery.ucl.ac.uk/id/eprint/10006806/">open author version at UCL</a>. A theoretical review, not a vocabulary-teaching experiment.</p>
+</section>
+<section class="article-section" id="study">
+<h2>What vocabulary tests predict</h2>
+<p>Multiple-choice vocabulary questions may seem especially suited to predicting reading ability: reading is receptive, after all. McLean, Stewart and Batty (2020) investigated this with 103 Japanese university students aged 18–32. Learners completed four tests on the same 1,000 words from the third frequency band of the New General Service List, and a standardised reading assessment (TOEIC Reading).</p>
+<p>The researchers generated 1,000 simulated tests for each length and format by repeatedly sampling items from the original response data. This method, called bootstrapping, let them examine how predictions vary when tests contain different items. Here are some of their mean correlations.</p>
+<div class="table-wrap compare"><table><thead><tr><th>Test format</th><th>40 items (r)</th><th>100 items (r)</th></tr></thead><tbody>
+<tr><td data-label="Test format">Meaning recall</td><td data-label="40 items (r)"><strong>0.76</strong></td><td data-label="100 items (r)"><strong>0.78</strong></td></tr>
+<tr><td data-label="Test format">Form recall</td><td data-label="40 items (r)">0.72</td><td data-label="100 items (r)">0.74</td></tr>
+<tr><td data-label="Test format">Meaning recognition</td><td data-label="40 items (r)">0.67</td><td data-label="100 items (r)">0.70</td></tr>
+<tr><td data-label="Test format">Yes/No self-report</td><td data-label="40 items (r)">0.64</td><td data-label="100 items (r)">0.66</td></tr>
+</tbody></table></div>
+<p class="cap">Source: <a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf#page=13">McLean et al., accepted manuscript, Table 5, p. 12</a>. These are correlations, not accuracy or learning gains. A higher positive value indicates a stronger association with TOEIC Reading scores; 1 would mean a perfect positive linear relationship.</p>
+<p>Recall formats had stronger average associations than recognition formats, even after the time required to complete the tests was considered. The findings <strong>are consistent with</strong> the view that retrieving meanings from memory makes for a more informative reading-related measure than recognising them among alternatives. The authors also suggest a measurement explanation: recall tests may have less noise from guessing.</p>
+<p>Neither explanation demonstrates that recall training causes better reading. The study sampled written bilingual tests, not free speech, and the reading exam itself includes some explicit vocabulary items. The findings cannot establish how well these formats predict independent oral use at B2–C1.</p>
+<p class="source">McLean, S., Stewart, J., &amp; Batty, A. O. (2020), <a href="https://doi.org/10.1177/0265532219898380">Predicting L2 reading proficiency with modalities of vocabulary knowledge: A bootstrapping approach</a>, <em>Language Testing</em>, 37(3), 389–411. <a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf">Author-posted accepted manuscript</a>.</p>
+</section>
+<section class="article-section" id="priorities">
+<h2>Plan for two possible decisions</h2>
+<p>Before selecting an assessment activity from a coursebook, decide what you might actually do differently depending on its outcome. This reverses a common preparation routine in which the teacher first creates a quiz and only later tries to interpret the resulting scores.</p>
+<p>For a 90-minute lesson, select two or three expressions that matter for productive use in the existing speaking material. Include one recently taught item and, where possible, one older item. Do not select every target word: a short check is intended to inform a specific decision, not to estimate the full vocabulary of the group.</p>
+<p>For each expression, identify the aspect of knowledge that is uncertain. <em>Rule out</em>, for example, might be understood correctly but stored without its object pattern, or produced fluently with the wrong degree of certainty. A useful observation will <strong>make a distinction between</strong> these possibilities. Choose just one primary diagnostic contrast for a particular check.</p>
+<div class="table-wrap"><table><thead><tr><th>Uncertainty</th><th>What evidence would answer it?</th><th>Possible response</th></tr></thead><tbody>
+<tr><td data-label="Uncertainty">Meaning still confused?</td><td data-label="What evidence would answer it?">Independent explanation or interpretation of the existing context</td><td data-label="Possible response">Clarify the relevant contrast; keep lexical support.</td></tr>
+<tr><td data-label="Uncertainty">Meaning understood, form unavailable?</td><td data-label="What evidence would answer it?">Attempt to retrieve the whole expression from its intended meaning</td><td data-label="Possible response">Practise recall with progressively weaker cues.</td></tr>
+<tr><td data-label="Uncertainty">Form available, use inaccurate?</td><td data-label="What evidence would answer it?">Expression produced in context; inspect pattern and semantic fit</td><td data-label="Possible response">Focus on the specific collocation, register or nuance.</td></tr>
+<tr><td data-label="Uncertainty">Can learners choose it in speech?</td><td data-label="What evidence would answer it?">Appropriate use in a relevant exchange with no word list or teacher cue</td><td data-label="Possible response">Reduce support and plan a delayed recheck.</td></tr>
+</tbody></table></div>
+<p class="cap">Proposed diagnostic framework for a vocabulary lesson. Different forms of evidence can coexist; a learner can need help with several aspects.</p>
+<p>Spend about three to five minutes in preparation: mark the expressions in the existing material, select one uncertain feature for each and identify a real alternative to the planned next step. If knowing the result would make no difference to teaching or learning, there is little reason to collect it during the lesson.</p>
+</section>
+<section class="article-section" id="sequence">
+<h2>A six-minute check before the next stage</h2>
+<p>Suppose the existing lesson moves from a vocabulary focus into freer discussion. Rather than add a full test, reserve a short interval immediately before discussion; sample the learners' ability to use the phrases without the current support. To avoid the answer appearing in one check and helping the next, begin with the least supported relevant attempt.</p>
+<div class="table-wrap timeline"><table><thead><tr><th>Time</th><th>Observation</th><th>Decision</th></tr></thead><tbody>
+<tr><td data-label="Time">2 min</td><td data-label="Observation">Individual attempt with word list hidden, using the existing material's meanings or context.</td><td data-label="Decision">See who can retrieve the intended language before answers are shared.</td></tr>
+<tr><td data-label="Time">2 min</td><td data-label="Observation">Check failed attempts with a more specific cue; if needed, show the form and check meaning.</td><td data-label="Decision">Separate a likely retrieval difficulty from a possible gap in understanding. Do not erase the first attempt.</td></tr>
+<tr><td data-label="Time">2 min</td><td data-label="Observation">Review the response pattern; briefly address the most consequential difficulty.</td><td data-label="Decision">Proceed with less support for ready learners, or retain an appropriate scaffold and allow another attempt.</td></tr>
+</tbody></table></div>
+<p class="cap">A proposed six-minute routine, not an experimentally established optimum. Use the existing textbook material; no new student exercise is required.</p>
+<p>In a large group, collecting simultaneous individual responses is much more useful than asking a confident volunteer. Use the quickest available medium: paper, a short digital response or individual notes before comparison in pairs. Mark only what you need to make the decision. For example, a preposition error may be worth recording separately from failure to retrieve the entire expression; both would be lost in a simple right-or-wrong score.</p>
+<p>If a majority of sampled learners can retrieve forms accurately and explain their relevant meaning, move to discussion without the list; keep it available on request. If a substantial cluster has the same misunderstanding, preserve the support and resolve that contrast first. If only a few learners need it, avoid making the whole group repeat a stage. These are flexible classroom judgements, not numerical mastery cut-offs.</p>
+<p>During the normal speaking activity, listen to a small rotating sample of pairs. Note independently selected, suitable language separately from prompted language. A short meaning-cued recall check prepares this observation but cannot substitute for it.</p>
+</section>
+<section class="article-section" id="diagnose">
+<h2>Record what was observed, not a permanent label</h2>
+<p>It is tempting to compress the evidence into a single vocabulary mark. But the instructional use of an observation depends on its conditions, especially the cue that was present and the intended meaning. A note that says a word is weak may be less useful next week than a note that says the learner supplied its meaning but could not retrieve its form.</p>
+<div class="table-wrap"><table><thead><tr><th>Evidence code</th><th>What it records</th><th>Next check</th></tr></thead><tbody>
+<tr><td data-label="Evidence code"><strong>R</strong> · recognition</td><td data-label="What it records">Correct selection from options only</td><td data-label="Next check">Recall without options</td></tr>
+<tr><td data-label="Evidence code"><strong>C</strong> · cued recall</td><td data-label="What it records">Correct retrieval from a provided cue</td><td data-label="Next check">Weaker cue or relevant conversation</td></tr>
+<tr><td data-label="Evidence code"><strong>I</strong> · independent use</td><td data-label="What it records">Appropriate form and meaning selected without lexical prompting</td><td data-label="Next check">Different context after an interval</td></tr>
+<tr><td data-label="Evidence code"><strong>?</strong> · not observed</td><td data-label="What it records">No usable evidence of this aspect yet</td><td data-label="Next check">Wait for or arrange a relevant opportunity</td></tr>
+</tbody></table></div>
+<p class="cap">Suggested classroom record, not a validated scale or a hierarchy of grades. A separate note can identify a form, meaning or use problem. Each code refers only to the observed condition.</p>
+<p>For a new speaking context, success means that the learner communicates the intended distinction appropriately. If an equally precise alternative is chosen, accept it. Record evidence about communication, but leave independent access to the particular target expression unresolved. Absence of one word from a discussion can reflect a choice rather than a failure of memory.</p>
+<p>At the end of class, keep one small decision for the next pair of lessons. If several learners needed a cue, include that expression in the next warm-up before the answer is displayed. If a meaning contrast was misunderstood, revisit it through existing material where the distinction matters. If use was accurate and independent, bring the expression back after an interval, in a different topic where it fits naturally.</p>
+<p>For homework, ask learners to revisit their own unresolved aspect through existing resources; they can record their first attempt, check it, then note what still needs attention. The aim is to <strong>act on the evidence</strong>, not produce another score. Teacher and learner should be able to describe the next step from the same observation.</p>
+</section>
+<section class="article-section" id="english">
+<h2>Academic English</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>draw an inference from</strong></td><td data-label="Definition">Reach a conclusion using evidence.</td><td data-label="Example"><em>We should not draw a broad inference from one response.</em></td></tr>
+<tr><td data-label="Expression"><strong>provide a basis for</strong></td><td data-label="Definition">Give information that supports a decision or idea.</td><td data-label="Example"><em>The interviews provide a basis for further investigation.</em></td></tr>
+<tr><td data-label="Expression"><strong>be consistent with</strong></td><td data-label="Definition">Agree with an explanation without necessarily proving it.</td><td data-label="Example"><em>The pattern is consistent with the earlier findings.</em></td></tr>
+<tr><td data-label="Expression"><strong>make a distinction between</strong></td><td data-label="Definition">Identify how two things differ.</td><td data-label="Example"><em>We make a distinction between confidence and competence.</em></td></tr>
+<tr><td data-label="Expression"><strong>act on the evidence</strong></td><td data-label="Definition">Use the findings to decide what to do.</td><td data-label="Example"><em>It is important to act on the evidence before the next trial.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>bear little or no relation to</strong></td><td data-label="Definition">Have almost no connection with something.</td><td data-label="Example"><em>The advertised price bears little or no relation to the final cost.</em><br/><a href="https://www.sciencedirect.com/science/article/pii/S0191491X11000149">Wiliam, §1 Introduction</a></td></tr>
+<tr><td data-label="Expression"><strong>take at face value</strong></td><td data-label="Definition">Accept something as it appears, without questioning it.</td><td data-label="Example"><em>I wouldn't take that claim at face value.</em><br/><a href="https://www.sciencedirect.com/science/article/pii/S0191491X11000149">Wiliam, §4, example 5</a></td></tr>
+<tr><td data-label="Expression"><strong>weigh X against Y</strong></td><td data-label="Definition">Compare two factors before making a decision.</td><td data-label="Example"><em>We have to weigh the convenience against the extra expense.</em><br/><a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf#page=8">McLean et al., Research Questions, p. 7</a></td></tr>
+<tr><td data-label="Expression"><strong>diminishing returns</strong></td><td data-label="Definition">Smaller additional benefits as more effort or resources are used.</td><td data-label="Example"><em>After a certain point, further revisions bring diminishing returns.</em><br/><a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf#page=18">McLean et al., Findings and Discussion, p. 17</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="article-section" id="reading">
+<h2>Glossary</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Formative assessment</strong></td><td data-label="Definition">Using evidence about learning to decide what should happen next.</td></tr>
+<tr><td data-label="Term"><strong>Validity</strong></td><td data-label="Definition">How well evidence supports the intended interpretation and use of a result.</td></tr>
+<tr><td data-label="Term"><strong>Meaning recall</strong></td><td data-label="Definition">Finding a word's meaning when its form is given, without answer choices.</td></tr>
+<tr><td data-label="Term"><strong>Form recall</strong></td><td data-label="Definition">Finding the word form from a meaning or other cue.</td></tr>
+<tr><td data-label="Term"><strong>Correlation</strong></td><td data-label="Definition">A numerical description of how two measured variables vary together.</td></tr>
+<tr><td data-label="Term"><strong>Bootstrapping</strong></td><td data-label="Definition">A statistical method that repeatedly resamples existing data to estimate how results vary.</td></tr>
+</tbody></table></div>
+<h3>Reading the original research</h3>
+<p class="guide"><strong>Wiliam (2011).</strong> <a href="https://doi.org/10.1016/j.stueduc.2011.03.001">DOI and official paper</a>; <a href="https://discovery.ucl.ac.uk/id/eprint/10006806/">UCL author version</a>. In <a href="https://www.sciencedirect.com/science/article/pii/S0191491X11000149">§4</a>, mark why evidence confirming the original teaching plan still has formative value. In §5, mark the two conditions: the evidence should point towards a useful action, and the learner must be able to act.</p>
+<p class="guide"><strong>McLean et al. (2020).</strong> <a href="https://doi.org/10.1177/0265532219898380">DOI and official paper</a>; <a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf">accepted manuscript</a>. In <a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf#page=10">Table 2, manuscript p. 9</a>, mark what each test format reveals to the learner. In <a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf#page=20">Limitations, manuscript p. 19</a>, note possible inflation of correlations through explicit vocabulary items in the reading exam.</p>
+<h3>Further questions</h3>
+<ol>
+<li>What kind of individual response would let a teacher decide whether the problem is meaning, form or use? Read <a href="https://www.sciencedirect.com/science/article/pii/S0191491X11000149">Wiliam, §5, When does assessment support learning?</a> Focus on why identifying the source of a difficulty supports a more useful decision than recognising a low score.</li>
+<li>Why might a test that is faster to administer still predict reading less well? See <a href="https://researchmap.jp/stuartmclean/published_papers/24584839/attachment_file.pdf#page=17">McLean et al., Table 9, manuscript p. 16</a>, and the discussion on p. 17. Compare the correlations for equal test times; consider what this does and does not imply about oral production.</li>
+</ol>
+</section>
+</article><footer><span>Linguistics · Issue 26</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcf8fb"><meta name="description" content="A practical synthesis of lexical selection, form–meaning–use, retrieval, feedback and transfer."><title>Planning a 90-minute lesson around language use | Linguistics</title><style>
+:root{color-scheme:light;--paper:#fcf8fb;--ink:#2b2136;--purple:#694280;--muted:#6d5777;--lilac:#ede5f7;--peach:#fbe5d8;--rule:#d9c8e2;--body-size:19px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.75 var(--serif);overflow-wrap:break-word}
+body.large{--body-size:22px}
+body.small{--body-size:17px}
+::selection{background:#e5cff6;color:#2b2136}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 22px;gap:12px}
+.brand{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:700;color:var(--purple);text-decoration:none}
+.controls{display:flex;gap:5px;align-items:center;font:14px var(--sans)}
+.controls button,.controls a{border:1px solid var(--rule);background:var(--paper);color:var(--purple);border-radius:8px;min-height:44px;min-width:44px;padding:8px 10px;text-decoration:none;cursor:pointer;font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.controls button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple)}
+.progress{height:3px;background:var(--rule)}
+.progress span{display:block;width:0;height:100%;background:var(--purple)}
+main{max-width:760px;margin:auto;padding:38px 26px 56px}
+.meta{font:500 13px/1.5 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em;font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,6.8vw,4rem);margin:0 0 15px;font-weight:700}
+h2{font-size:clamp(1.9rem,4.7vw,2.6rem);margin:0 0 22px}
+h3{font-size:clamp(1.32rem,3vw,1.67rem);color:var(--purple);margin:32px 0 12px}
+p{margin:0 0 1.15em}
+.kicker{font:600 12px/1.5 var(--sans);color:var(--purple);letter-spacing:.095em;margin-bottom:14px}
+.deck{font-size:1.17em;line-height:1.55;font-style:italic;color:var(--purple);margin-bottom:26px}
+.source,.cap,.small{font:14px/1.6 var(--sans);color:var(--muted)}
+.source{margin:-6px 0 22px;padding-left:13px;border-left:2px solid var(--rule)}
+.cap{margin:-5px 0 23px}
+.guide{font-size:.95em}
+.article-section+section{padding-top:36px;margin-top:40px;border-top:1px solid var(--rule)}
+.article-section{scroll-margin-top:12px}
+.table-wrap{margin:20px 0;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.88em;text-align:left}
+th{padding:10px 12px;background:var(--lilac);font:700 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--purple);vertical-align:top}
+td{padding:13px 12px;border-top:1px solid var(--rule);vertical-align:top;min-width:0}
+td a{font:13px/1.6 var(--sans);display:inline-block;margin-top:5px}
+.note{border-left:3px solid var(--purple);background:var(--peach);padding:19px 21px;margin:27px 0;font-size:.98em;line-height:1.65}
+.note.lilac{background:var(--lilac)}
+nav{margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--sans)}
+nav summary{cursor:pointer;color:var(--purple);font-weight:600;min-height:44px;display:flex;align-items:center;gap:7px}
+nav summary::before{content:"＋";font-size:17px}
+nav details[open] summary::before{content:"−"}
+nav .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-bottom:13px}
+nav .toc a{display:block;padding:8px 0}
+footer{padding-top:20px;border-top:1px solid var(--rule);margin-top:42px;font:14px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+@media(max-width:600px){
+ main{padding:25px 20px 40px}
+ .bar{padding:8px 16px}
+ .brand{font-size:23px}
+ .controls{gap:4px}
+ .controls button,.controls a{padding:7px 9px}
+ .meta{margin-bottom:22px}
+ .article-section+section{margin-top:32px;padding-top:30px}
+ .table-wrap{overflow:visible;border-bottom:none}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody tr{padding:15px 0;border-top:1px solid var(--rule)}
+ tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ td{border:none;padding:0 0 7px;font-size:.98em}
+ td:first-child{padding:0 0 6px;font-weight:650;color:var(--purple)}
+ .cols-3 td:last-child{padding:5px 0 0;font-size:.96em}
+ .cols-3 td:last-child::before{content:"Example";display:block;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.065em;color:var(--muted);margin-bottom:2px}
+ .cols-2 td:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.meta,footer{display:none}main{max-width:none;padding:0}body{font-size:12pt;background:white}a{color:inherit}}
+
+@media(max-width:600px){
+ .table-wrap:not(.cols-2):not(.cols-3) td:not(:first-child)::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+}
+.table-wrap td{overflow-wrap:anywhere}
+.compare th{background:var(--peach);width:50%}
+.timeline th:first-child{width:15%}
+.timeline th:nth-child(2){width:32%}
+@media(max-width:600px){
+ .table-wrap.compare td:first-child::before{content:attr(data-label);display:block;font:600 11px/1.5 var(--sans);color:var(--muted);margin-bottom:2px;text-transform:uppercase}
+ .table-wrap.compare td:first-child{font-weight:400;color:var(--ink)}
+}
+
+</style></head>
+<body><header><div class="bar"><a class="brand" href="#top">Linguistics</a><div class="controls" role="group" aria-label="Text size"><button type="button" data-size="small" aria-label="Smaller text">A−</button><button type="button" data-size="normal" aria-label="Default text size">A</button><button type="button" data-size="large" aria-label="Larger text">A+</button></div></div><div class="progress" aria-hidden="true"><span></span></div></header>
+<main id="top"><div class="meta"><span>Issue 27</span><span>10–15 min read</span></div><nav aria-label="Article contents"><details><summary>Contents</summary><div class="toc"><a href="#problem">Four learning opportunities</a><a href="#evidence">Time and retrieval</a><a href="#prepare">18-minute preparation</a><a href="#fmu">Form, meaning and use</a><a href="#lesson">90-minute sequence</a><a href="#diagnose">Diagnosis and recirculation</a><a href="#english">Academic English</a><a href="#reading">Glossary and further reading</a></div></details></nav><article><section class="article-section" id="problem">
+<h1>Planning a 90-minute lesson around language use</h1>
+<p class="deck">Lesson preparation workflow · Synthesis of Issues 12–26</p>
+<p>The coursebook gives a teacher ten expressions, a short video, two vocabulary exercises and a discussion. All the material could fit into ninety minutes. But if every expression receives equal attention, the class may spend forty minutes on vocabulary and have little time to find out whether learners can actually use it. Preparing more exercises makes that problem worse.</p>
+<p>Instead, start with the discussion. What should learners be able to communicate at the end that they could not communicate as precisely at the beginning? If a useful expression is <em>rule out</em>, the aim is not merely to remember its meaning. Learners need to decide when the evidence justifies excluding something as a possibility and find an appropriate expression for that judgement.</p>
+<p>This final decision helps a teacher <strong>prioritise competing demands</strong>: which vocabulary deserves productive practice, which language only needs to be understood, and which activity should be shortened to make room for a second attempt. A plan with fewer new exercises can offer more opportunities to learn.</p>
+<h2>Four different learning opportunities</h2>
+<p>Paul Nation's 2007 paper proposes the Four Strands, a way to review the balance of a language course. Learners need opportunities to understand messages, produce their own messages, study language deliberately, and become more fluent with familiar language. These purposes are not four compulsory lesson stages.</p>
+<div class="table-wrap compare"><table><thead><tr><th>Learning opportunity</th><th>What to protect in the lesson</th></tr></thead><tbody>
+<tr><td data-label="Learning opportunity"><strong>Meaning-focused input</strong></td><td data-label="What to protect in the lesson">Time to understand the text or recording, not just locate target expressions.</td></tr>
+<tr><td data-label="Learning opportunity"><strong>Language-focused learning</strong></td><td data-label="What to protect in the lesson">Attention to the language itself, including form, meaning and use.</td></tr>
+<tr><td data-label="Learning opportunity"><strong>Meaning-focused output</strong></td><td data-label="What to protect in the lesson">Time to make and communicate choices, using language as a means.</td></tr>
+<tr><td data-label="Learning opportunity"><strong>Fluency development</strong></td><td data-label="What to protect in the lesson">Practice conveying familiar content with largely known language, increasingly smoothly.</td></tr>
+</tbody></table></div>
+<p class="cap">A course-level comparison adapted from Nation (2007), pp. 2–7 in the university PDF. Form–meaning–use describes knowledge of a lexical item; the four strands describe conditions for learning. They are different dimensions.</p>
+</section>
+<section class="article-section" id="evidence">
+<h2>Time is a decision, not a prescription</h2>
+<p>Nation proposes roughly similar amounts of time across the strands over a course, including work outside class. He acknowledges that assigning equal shares is not an empirically established optimum. The implication is to protect neglected activities across a week or several weeks, not to divide each lesson into identical quarters.</p>
+<p>In particular, a challenging discussion with six unfamiliar expressions is not necessarily a fluency activity. Fluency practice reduces unfamiliar linguistic and content demands so that learners can work on using available knowledge more efficiently. That is why the plan below reserves separate time for familiar language.</p>
+<p class="source">Nation, P. (2007). <a href="https://doi.org/10.2167/illt039.0">The Four Strands</a>. <em>Innovation in Language Learning and Teaching</em>, 1(1). <a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=7">University-hosted full text, pp. 6–9 (PDF numbering)</a>.</p>
+<h2>Why reserve time for finding the form?</h2>
+<p>Recall the distinction between recognising an expression and producing it from memory. In an experiment, Yanagisawa (2016) asked 18 Japanese undergraduates to learn 24 invented English words associated with pictures. Each learner experienced three conditions: retrieving the meaning from the word, naming the picture from memory, and repeating a word that was supplied. The words and order of conditions were rotated; learning time was controlled.</p>
+<div class="table-wrap compare"><table><thead><tr><th>Training condition</th><th>Picture naming: immediately</th><th>After one week</th></tr></thead><tbody>
+<tr><td data-label="Training condition">Repeat supplied word</td><td data-label="Picture naming: immediately">3.44 / 8</td><td data-label="After one week">3.17 / 8</td></tr>
+<tr><td data-label="Training condition">Recall meaning</td><td data-label="Picture naming: immediately">3.11 / 8</td><td data-label="After one week">2.94 / 8</td></tr>
+<tr><td data-label="Training condition">Recall form</td><td data-label="Picture naming: immediately"><strong>5.72 / 8</strong></td><td data-label="After one week"><strong>4.44 / 8</strong></td></tr>
+</tbody></table></div>
+<p class="cap">Mean scores, rounded to two decimal places. <a href="https://www.jstage.jst.go.jp/article/katejournal/30/0/30_11/_pdf/-char/ja#page=8">Yanagisawa, Table 2, p. 146</a>. These are picture-naming results, not measures of conversation.</p>
+<p>In the immediate test, recalling forms outperformed both other conditions; a week later the advantage over meaning recall remained significant, while the comparison with repetition did not meet the study's significance criterion. This does not establish an ideal number of practice minutes. The small sample, invented names and simple pictured meanings also <strong>limit the extent to which</strong> the findings generalise to advanced phrase use. However, the comparison illustrates why even successful meaning recall is insufficient evidence of productive access.</p>
+<p class="source">Yanagisawa, A. (2016). <a href="https://doi.org/10.20806/katejournal.30.0_139">The Effects of Receptive and Productive Word Retrieval Practice on Second Language Vocabulary Learning</a>. <em>KATE Journal</em>, 30, 139–152. <a href="https://www.jstage.jst.go.jp/article/katejournal/30/0/30_11/_pdf/-char/ja#page=6">Open full text, §§2.3–2.6 and 3</a>.</p>
+</section>
+<section class="article-section" id="prepare">
+<h2>Prepare from the existing unit in 15–20 minutes</h2>
+<p>The following workflow is a proposed planning aid, not a validated teaching package. Use the actual coursebook section and any already selected supplementary material. Each preparation decision has a specific consequence for the lesson; stop once those decisions are made.</p>
+<div class="table-wrap timeline"><table><thead><tr><th>Time</th><th>Decision</th><th>What to write in the plan</th></tr></thead><tbody>
+<tr><td data-label="Time">3 min</td><td data-label="Decision">Choose the final communicative outcome.</td><td data-label="What to write in the plan">One observable result from the unit's existing speaking or writing activity, and what would make it successful (22).</td></tr>
+<tr><td data-label="Time">4 min</td><td data-label="Decision">Select the vocabulary.</td><td data-label="What to write in the plan">Three to five new productive priorities to start with; two or three previously taught items that fit. Mark other new items receptive only (13, 20).</td></tr>
+<tr><td data-label="Time">4 min</td><td data-label="Decision">Inspect the priorities.</td><td data-label="What to write in the plan">One important meaning distinction, form pattern or use restriction per item; find it in existing material (14).</td></tr>
+<tr><td data-label="Time">4 min</td><td data-label="Decision">Adapt the sequence.</td><td data-label="What to write in the plan">Choose existing input, one focused activity and the output task. Hide answers on one copy; identify where to withdraw the lexical list (12, 15, 23–24).</td></tr>
+<tr><td data-label="Time">3 min</td><td data-label="Decision">Decide how to check and revisit.</td><td data-label="What to write in the plan">Define a checkpoint before freer speech, a feedback priority, and two or three items to revisit next time (17–19, 21, 25–26).</td></tr>
+</tbody></table></div>
+<p class="cap">Illustrative preparation budget: 18 minutes once materials are at hand. A new unit or unfamiliar material may require longer. Numbers in brackets refer to earlier issues.</p>
+<p>Prioritise a unit that has a clear communicative destination. An existing discussion might already require making distinctions, evaluating alternatives, explaining a process or qualifying a claim. Use that purpose as the selection criterion, rather than choosing an expression simply because it looks advanced.</p>
+<p>To decide whether a word belongs in the productive set, ask whether it would make a useful difference in the final activity and in a likely future context. If not, learners may need to recognise it for comprehension without being required to produce it today. If the selected expressions are all genuinely new, reduce the number or allow some to carry over to another lesson.</p>
+<p>Finally, identify a single old item that naturally belongs in the new topic. Do not mix in unrelated vocabulary just to demonstrate revision. This is how spacing and interleaving become practical decisions instead of another page of exercises.</p>
+</section>
+<section class="article-section" id="fmu">
+<h2>Teaching several items through form, meaning and use</h2>
+<p>With several expressions, the temptation is to present each in full and then design three exercises for each one. The result can be a large collection of repetitive activities. Instead, use form, meaning and use as a diagnostic lens across the selected set. For each item, decide which feature has to receive explicit attention and which is already familiar.</p>
+<div class="table-wrap"><table><thead><tr><th>Illustrative expression</th><th>What needs checking</th><th>Likely focus</th></tr></thead><tbody>
+<tr><td data-label="Illustrative expression"><em>rule out</em></td><td data-label="What needs checking">Excluding a possibility, rather than merely considering it unlikely; object placement in <em>rule it out</em>.</td><td data-label="Likely focus">Meaning + form pattern</td></tr>
+<tr><td data-label="Illustrative expression"><em>raise concerns about</em></td><td data-label="What needs checking">A conventional way of introducing reservations; it does not assert that a proposal will fail. The usual combination includes <em>about</em> when naming the issue.</td><td data-label="Likely focus">Use + collocation</td></tr>
+<tr><td data-label="Illustrative expression"><em>fall short of</em></td><td data-label="What needs checking">Failure to reach an expectation or standard; past tense <em>fell short of</em>.</td><td data-label="Likely focus">Form + meaning</td></tr>
+</tbody></table></div>
+<p class="cap">Original analytical examples, not corpus quotations or ready-made student tasks. They illustrate how to choose different priorities for different items.</p>
+<p>All three may participate in one meaning-focused reading or listening passage. During deliberate study, a teacher can use one existing activity for understanding the meanings, another for reconstructing whole chunks and their patterns, and the same output task for appropriacy. No need for nine separate activities. A form-focused turn might draw attention to pronunciation, an inflection or a preposition; a meaning-focused turn might contrast the implications of two choices; a use-focused turn might inspect who can say what, in which context, and for which purpose.</p>
+<p>Meaning and use are related but not identical. A learner may understand the dictionary sense of an expression and still select it in an unsuitable situation. The communicative phase should therefore make its nuance useful, rather than simply provide a requirement to include it.</p>
+<p>The final goal is to <strong>allocate time according to</strong> the difficulty. Spend a minute on a familiar pattern that needs refreshing; spend longer on a subtle distinction that affects the outcome. Keep several examples only when they demonstrate something new. If an expression is already used accurately and independently, it belongs in maintenance, not another full explanation.</p>
+</section>
+<section class="article-section" id="lesson">
+<h2>The 90-minute sequence</h2>
+<p>Most of the work is reorganising activities already in the unit. This is one possible budget for a vocabulary-and-speaking lesson; the actual balance will depend on the material and the course. The time after the midpoint is deliberately protected for output.</p>
+<div class="table-wrap timeline"><table><thead><tr><th>Minutes</th><th>Stage</th><th>Use existing material this way</th></tr></thead><tbody>
+<tr><td data-label="Minutes">0–8</td><td data-label="Stage">Retrieval warm-up</td><td data-label="Use existing material this way">Recall a small selection of old expressions before displaying answers; include one that fits today's purpose.</td></tr>
+<tr><td data-label="Minutes">8–20</td><td data-label="Stage">Meaning-focused input</td><td data-label="Use existing material this way">Use the text, recording or video to understand its message first; select only important language for later attention.</td></tr>
+<tr><td data-label="Minutes">20–35</td><td data-label="Stage">Language focus</td><td data-label="Use existing material this way">Work through the selected meaning, form and use features, using the existing examples and tasks. Do not explain every unfamiliar item.</td></tr>
+<tr><td data-label="Minutes">35–45</td><td data-label="Stage">Supported practice</td><td data-label="Use existing material this way">Keep the needed lexical support. Use an existing activity for meaningful selection and whole-form retrieval; then hide answers or the list.</td></tr>
+<tr><td data-label="Minutes">45–51</td><td data-label="Stage">Diagnostic pause</td><td data-label="Use existing material this way">Collect brief individual attempts without the list before sharing answers; supply a cue only where necessary. Decide whether to fade support.</td></tr>
+<tr><td data-label="Minutes">51–70</td><td data-label="Stage">Independent output</td><td data-label="Use existing material this way">Do the planned speaking activity. Reduce lexical prompts when ready; preserve facts and instructions. Observe useful independent language choices.</td></tr>
+<tr><td data-label="Minutes">70–82</td><td data-label="Stage">Familiar fluency</td><td data-label="Use existing material this way">Use an existing accessible discussion or retelling with largely familiar content and language; repeat for a listener with a modest fluency goal.</td></tr>
+<tr><td data-label="Minutes">82–90</td><td data-label="Stage">Feedback and next step</td><td data-label="Use existing material this way">Address one or two consequential patterns, allow another attempt, and record what needs delayed retrieval.</td></tr>
+</tbody></table></div>
+<p class="cap">Proposed 90-minute map, not a scientifically established timing formula. Shorten earlier stages to protect communication, or postpone lower-priority new items rather than removing all output.</p>
+<p>Before the discussion, decide which support is necessary for the message and which support gives away the target language. Keeping the task's information visible while removing the word list lowers lexical prompting without adding an unnecessary memory burden for facts. Learners who can already retrieve the language may move on first; others may retain a more limited cue.</p>
+</section>
+<section class="article-section" id="diagnose">
+<h2>When the lesson does not go to plan</h2>
+<p>The checkpoint from Issue 26 offers three responses. If meaning is understood but the form is unavailable, give a narrower cue. If the nuance is misunderstood, revisit the contrast. If retrieval and interpretation are reasonably secure, remove the list and proceed to interaction.</p>
+<p>Collect individual attempts before pair comparison rather than relying on volunteers. During discussion, listen to a rotating sample of pairs. Separate independent choices from supplied phrases. This lets you <strong>adjust the plan in light of</strong> the evidence without turning conversation into a test.</p>
+<p>If nearly everyone is struggling, do not compensate by giving the class a longer list. Reduce the number of targets and preserve the communicative purpose. If only a minority needs support, offer it selectively. If learners convey the same nuance through a natural alternative, count that as communicative success; access to the particular expression remains unobserved, not necessarily absent.</p>
+<h2>Close the lesson, not the vocabulary item</h2>
+<p>Maintain a small review queue rather than copying all the vocabulary into the next warm-up. Begin the following lesson with recall before displaying the answers. Use a changed, but manageable, context later. If an older item is still unavailable, temporarily increase support.</p>
+<div class="table-wrap"><table><thead><tr><th>Evidence today</th><th>Next encounter</th></tr></thead><tbody>
+<tr><td data-label="Evidence today">Meaning unclear</td><td data-label="Next encounter">Revisit the relevant contrast in the existing material or a new authentic context.</td></tr>
+<tr><td data-label="Evidence today">Meaning understood, form not recalled</td><td data-label="Next encounter">Meaning-to-form retrieval before revealing the list.</td></tr>
+<tr><td data-label="Evidence today">Accurate use, with a cue</td><td data-label="Next encounter">Reduce the cue and check again in an appropriate context.</td></tr>
+<tr><td data-label="Evidence today">Independent appropriate use</td><td data-label="Next encounter">Delay and vary the next context; check that it is still available.</td></tr>
+<tr><td data-label="Evidence today">No opportunity to observe use</td><td data-label="Next encounter">Keep the judgement open until a relevant opportunity arises.</td></tr>
+</tbody></table></div>
+<p>For homework, retain existing reading or listening that serves the next lesson; ask learners to retrieve a few unresolved expressions before checking them. A new context without a word list helps <strong>assess whether learning transfers</strong>.</p>
+</section>
+<section class="article-section" id="english">
+<h2>Academic English</h2>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>prioritise competing demands</strong></td><td data-label="Definition">Decide which needs matter most when they conflict.</td><td data-label="Example"><em>Teachers must prioritise competing demands within limited class time.</em></td></tr>
+<tr><td data-label="Expression"><strong>limit the extent to which</strong></td><td data-label="Definition">Reduce how far something is possible or valid.</td><td data-label="Example"><em>The small sample limits the extent to which the findings apply elsewhere.</em></td></tr>
+<tr><td data-label="Expression"><strong>allocate time according to</strong></td><td data-label="Definition">Give different amounts of time based on something.</td><td data-label="Example"><em>We allocate time according to the complexity of each task.</em></td></tr>
+<tr><td data-label="Expression"><strong>adjust X in light of Y</strong></td><td data-label="Definition">Change X because of new information Y.</td><td data-label="Example"><em>We adjusted the procedure in light of the pilot results.</em></td></tr>
+<tr><td data-label="Expression"><strong>assess whether learning transfers</strong></td><td data-label="Definition">Check whether learning can be used in a different setting.</td><td data-label="Example"><em>A follow-up task assesses whether learning transfers to another context.</em></td></tr>
+</tbody></table></div>
+<h3>Advanced English from the sources</h3>
+<div class="table-wrap cols-3"><table><thead><tr><th>Expression</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Expression"><strong>go in and out of fashion</strong></td><td data-label="Definition">Become popular and then unpopular repeatedly.</td><td data-label="Example"><em>Teaching methods go in and out of fashion.</em><br><a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=6">Nation, Language-focused Learning, p. 6</a></td></tr>
+<tr><td data-label="Expression"><strong>in favour of</strong></td><td data-label="Definition">Supporting or preferring something.</td><td data-label="Example"><em>I'm in favour of keeping the existing format.</em><br><a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=8">Nation, Balancing the Four Strands, p. 8</a></td></tr>
+<tr><td data-label="Expression"><strong>push the boundaries of</strong></td><td data-label="Definition">Go beyond the usual limits of something.</td><td data-label="Example"><em>The director pushes the boundaries of documentary film.</em><br><a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=8">Nation, Balancing the Four Strands, p. 8</a></td></tr>
+<tr><td data-label="Expression"><strong>take account of</strong></td><td data-label="Definition">Consider something when making a decision.</td><td data-label="Example"><em>The schedule needs to take account of travel time.</em><br><a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=1">Nation, Introduction, p. 1</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="article-section" id="reading">
+<h2>Glossary</h2>
+<div class="table-wrap cols-2"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+<tr><td data-label="Term"><strong>Productive knowledge</strong></td><td data-label="Definition">Knowledge that helps someone produce language to express a meaning.</td></tr>
+<tr><td data-label="Term"><strong>Receptive knowledge</strong></td><td data-label="Definition">Knowledge that helps someone understand language they meet.</td></tr>
+<tr><td data-label="Term"><strong>Retrieval</strong></td><td data-label="Definition">Bringing information back from memory rather than reading or hearing the answer.</td></tr>
+<tr><td data-label="Term"><strong>Fluency development</strong></td><td data-label="Definition">Practice aimed at using largely familiar language more smoothly and efficiently.</td></tr>
+<tr><td data-label="Term"><strong>Interleaving</strong></td><td data-label="Definition">Alternating different kinds of material or problem rather than practising each in a separate block.</td></tr>
+<tr><td data-label="Term"><strong>Transfer</strong></td><td data-label="Definition">Using what was learned in a different situation or task.</td></tr>
+</tbody></table></div>
+<h3>Reading the original research</h3>
+<p class="guide"><strong>Nation (2007).</strong> <a href="https://doi.org/10.2167/illt039.0">Official article and DOI</a>; <a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf">University-hosted full text</a>. Mark the conditions for the fluency strand on <a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=6">pp. 6–7</a>; then the qualification about equal time and how different strands can be integrated, <a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=8">pp. 8–9</a> (university PDF pagination).</p>
+<p class="guide"><strong>Yanagisawa (2016).</strong> <a href="https://doi.org/10.20806/katejournal.30.0_139">Official open article and DOI</a>. At <a href="https://www.jstage.jst.go.jp/article/katejournal/30/0/30_11/_pdf/-char/ja#page=6">§2.4, pp. 144–145</a>, mark how the timing and answer availability differed while total trial time was controlled. At <a href="https://www.jstage.jst.go.jp/article/katejournal/30/0/30_11/_pdf/-char/ja#page=8">Table 2 and §3, pp. 146–148</a>, note how much weaker the delayed evidence is than the immediate comparison.</p>
+<h3>Further questions</h3>
+<ol>
+<li>Where would additional language-focused work be most useful in a course that already has abundant speaking practice? Read Nation, <a href="https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf#page=9">Integrating the Four Strands and principles 2–5, pp. 9–10</a>. Look for how deliberate attention can occur inside meaning-focused work.</li>
+<li>How might the experimental result change if the target expressions had subtle meanings rather than familiar pictured referents? Read Yanagisawa, <a href="https://www.jstage.jst.go.jp/article/katejournal/30/0/30_11/_pdf/-char/ja#page=11">§4 Discussion, pp. 149–150</a>. Look at the author's explanation for why familiar meanings may have helped form retrieval, and what a future study could change.</li>
+</ol>
+</section>
+</article><footer><span>Linguistics · Issue 27</span><a href="../index.html">Reading archive</a><a href="#top">Back to top</a></footer></main>
+<script>
+const buttons=[...document.querySelectorAll('[data-size]')];
+function setSize(size){
+ document.body.classList.remove('small','large');if(size!=='normal')document.body.classList.add(size);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+ try{localStorage.setItem('linguistics-font-size',size)}catch(e){}
+}
+let saved='normal';try{saved=localStorage.getItem('linguistics-font-size')||'normal'}catch(e){}
+ if(!['small','normal','large'].includes(saved))saved='normal';setSize(saved);
+ buttons.forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+ const progress=document.querySelector('.progress span');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):100)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav details').open=false}));
+</script></body></html>
